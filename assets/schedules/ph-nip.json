@@ -1,0 +1,372 @@
+{
+  "id": "ph-nip",
+  "name": "Philippines — National Immunization Program (NIP) childhood schedule",
+  "programme": "Philippine National Immunization Program (NIP), formerly the Expanded Program on Immunization (EPI)",
+  "country": "Philippines",
+  "sourceTitle": "Childhood Immunization Schedule 2027 (revised December 2026) — National Immunization Program rows, cross-checked against WHO country-reported data for 2025",
+  "sourcePublisher": "Pediatric Infectious Disease Society of the Philippines (PIDSP) with the Philippine Pediatric Society and the Philippine Foundation for Vaccination — NOT the Department of Health",
+  "sourceUrl": "https://www.pidsphil.org/home/wp-content/uploads/2026/12/2027-PIDSP-Immunization-Calendar_revised-Dec-2026.pdf",
+  "version": "PIDSP 2027 (rev. Dec 2026), with WHO country-reported 2025 as a cross-check",
+  "transcribedOn": "2026-12-15",
+  "statesMinimumIntervals": true,
+  "statesMinimumAges": true,
+  "sourceNotes": [
+    "THIS IS NOT A DOH-PUBLISHED DOCUMENT. doh.gov.ph refused every automated request while this file was being transcribed, so no DOH schedule could be read. These rows come from the PIDSP/PPS/PFV 2027 calendar, which states the NIP composition explicitly, cross-checked against WHO's country-reported data for the Philippines for 2025. The two agree on every row below. Verify against the DOH National Immunization Program schedule before relying on them.",
+    "PIDSP states the programme composition verbatim: \"PHILIPPINE NATIONAL IMMUNIZATION PROGRAM (NIP) VACCINES: BCG, monovalent Hepatitis B, Pentavalent vaccine (DTwP-Hib-HepB), Bivalent OPV, IPV, PCV, MMR/MR. School-based Immunization Program: MR, Td, HPV.\"",
+    "Minimum ages and minimum intervals come from PIDSP's per-vaccine annotations and are cited in each row that uses one. Where PIDSP's general recommendation conflicts with what the NIP actually does — MMR is the case below — no minimum is applied and the row says so.",
+    "PIDSP on an interrupted series: \"For delayed or interrupted series: resume without repeating previous doses.\" This tool follows that rule — it never restarts a series.",
+    "The school-based doses are delivered by school grade, not by age. The ages below are WHO's country-reported age ranges for those grades. WHO's note: \"in 2021, SBI was turned into community-based and hence the target was shifted to age groups 6-7 and 12-13 years old.\"",
+    "NOT INCLUDED: the Td doses for pregnant women (this tool tracks children only), and the non-NIP vaccines on the PIDSP calendar (rotavirus, influenza, JEV, varicella, Hepatitis A, typhoid, meningococcal, cholera, rabies, MMRV, PPSV23)."
+  ],
+  "doses": [
+    {
+      "vaccine": "BCG",
+      "doseLabel": "Single",
+      "doseNumber": 1,
+      "dueAt": {
+        "amount": 0,
+        "unit": "days"
+      },
+      "minimumAge": {
+        "amount": 0,
+        "unit": "days"
+      },
+      "upperAgeLimit": {
+        "amount": 1,
+        "unit": "years"
+      },
+      "note": "Preferably within the first 2 months of life. Dose under 12 months is 0.05 mL; 12 months and over is 0.10 mL. NIP provides catch-up to 1 year of age.",
+      "sourceNote": "PIDSP Childhood Immunization Schedule 2027 (rev. Dec 2026), NIP calendar; minimum age and catch-up limit from PIDSP 2027, per-vaccine minimum-age and interval annotations"
+    },
+    {
+      "vaccine": "Hepatitis B (monovalent)",
+      "doseLabel": "Birth dose",
+      "doseNumber": 1,
+      "dueAt": {
+        "amount": 0,
+        "unit": "days"
+      },
+      "minimumAge": {
+        "amount": 0,
+        "unit": "days"
+      },
+      "upperAgeLimit": {
+        "amount": 14,
+        "unit": "days"
+      },
+      "note": "Monovalent hepatitis B to all newborns of 2 kg or more within 24 hours of life. NIP provides a catch-up birth dose to infants up to 14 days old. The 6, 10 and 14-week hepatitis B doses are delivered inside the pentavalent vaccine.",
+      "sourceNote": "PIDSP Childhood Immunization Schedule 2027 (rev. Dec 2026), NIP calendar; catch-up limit from PIDSP 2027, per-vaccine minimum-age and interval annotations"
+    },
+    {
+      "vaccine": "Pentavalent (DTwP-Hib-HepB)",
+      "doseLabel": "1",
+      "doseNumber": 1,
+      "dueAt": {
+        "amount": 6,
+        "unit": "weeks"
+      },
+      "minimumAge": {
+        "amount": 6,
+        "unit": "weeks"
+      },
+      "upperAgeLimit": {
+        "amount": 2,
+        "unit": "years"
+      },
+      "note": "NIP provides catch-up doses to infants up to 2 years of age.",
+      "sourceNote": "PIDSP Childhood Immunization Schedule 2027 (rev. Dec 2026), NIP calendar; minimum age (DTP, 6 weeks) and catch-up limit from PIDSP 2027, per-vaccine minimum-age and interval annotations"
+    },
+    {
+      "vaccine": "Pentavalent (DTwP-Hib-HepB)",
+      "doseLabel": "2",
+      "doseNumber": 2,
+      "dueAt": {
+        "amount": 10,
+        "unit": "weeks"
+      },
+      "minimumAge": {
+        "amount": 6,
+        "unit": "weeks"
+      },
+      "minimumInterval": {
+        "amount": 4,
+        "unit": "weeks"
+      },
+      "upperAgeLimit": {
+        "amount": 2,
+        "unit": "years"
+      },
+      "sourceNote": "PIDSP Childhood Immunization Schedule 2027 (rev. Dec 2026), NIP calendar; minimum interval (DTP primary series, 4 weeks) from PIDSP 2027, per-vaccine minimum-age and interval annotations"
+    },
+    {
+      "vaccine": "Pentavalent (DTwP-Hib-HepB)",
+      "doseLabel": "3",
+      "doseNumber": 3,
+      "dueAt": {
+        "amount": 14,
+        "unit": "weeks"
+      },
+      "minimumAge": {
+        "amount": 6,
+        "unit": "weeks"
+      },
+      "minimumInterval": {
+        "amount": 4,
+        "unit": "weeks"
+      },
+      "upperAgeLimit": {
+        "amount": 2,
+        "unit": "years"
+      },
+      "sourceNote": "PIDSP Childhood Immunization Schedule 2027 (rev. Dec 2026), NIP calendar; minimum interval (DTP primary series, 4 weeks) from PIDSP 2027, per-vaccine minimum-age and interval annotations"
+    },
+    {
+      "vaccine": "bOPV",
+      "doseLabel": "1",
+      "doseNumber": 1,
+      "dueAt": {
+        "amount": 6,
+        "unit": "weeks"
+      },
+      "minimumAge": {
+        "amount": 6,
+        "unit": "weeks"
+      },
+      "sourceNote": "PIDSP Childhood Immunization Schedule 2027 (rev. Dec 2026), NIP calendar; minimum age (polio, 6 weeks) from PIDSP 2027, per-vaccine minimum-age and interval annotations"
+    },
+    {
+      "vaccine": "bOPV",
+      "doseLabel": "2",
+      "doseNumber": 2,
+      "dueAt": {
+        "amount": 10,
+        "unit": "weeks"
+      },
+      "minimumAge": {
+        "amount": 6,
+        "unit": "weeks"
+      },
+      "minimumInterval": {
+        "amount": 4,
+        "unit": "weeks"
+      },
+      "sourceNote": "PIDSP Childhood Immunization Schedule 2027 (rev. Dec 2026), NIP calendar; minimum interval (polio primary series, 4 weeks) from PIDSP 2027, per-vaccine minimum-age and interval annotations"
+    },
+    {
+      "vaccine": "bOPV",
+      "doseLabel": "3",
+      "doseNumber": 3,
+      "dueAt": {
+        "amount": 14,
+        "unit": "weeks"
+      },
+      "minimumAge": {
+        "amount": 6,
+        "unit": "weeks"
+      },
+      "minimumInterval": {
+        "amount": 4,
+        "unit": "weeks"
+      },
+      "sourceNote": "PIDSP Childhood Immunization Schedule 2027 (rev. Dec 2026), NIP calendar; minimum interval (polio primary series, 4 weeks) from PIDSP 2027, per-vaccine minimum-age and interval annotations"
+    },
+    {
+      "vaccine": "IPV",
+      "doseLabel": "1",
+      "doseNumber": 1,
+      "dueAt": {
+        "amount": 14,
+        "unit": "weeks"
+      },
+      "minimumAge": {
+        "amount": 6,
+        "unit": "weeks"
+      },
+      "sourceNote": "PIDSP Childhood Immunization Schedule 2027 (rev. Dec 2026), NIP calendar; minimum age (polio, 6 weeks) from PIDSP 2027, per-vaccine minimum-age and interval annotations"
+    },
+    {
+      "vaccine": "IPV",
+      "doseLabel": "2",
+      "doseNumber": 2,
+      "dueAt": {
+        "amount": 9,
+        "unit": "months"
+      },
+      "minimumAge": {
+        "amount": 6,
+        "unit": "weeks"
+      },
+      "minimumInterval": {
+        "amount": 4,
+        "unit": "weeks"
+      },
+      "sourceNote": "PIDSP Childhood Immunization Schedule 2027 (rev. Dec 2026), NIP calendar; minimum interval (polio primary series, 4 weeks) from PIDSP 2027, per-vaccine minimum-age and interval annotations"
+    },
+    {
+      "vaccine": "PCV",
+      "doseLabel": "1",
+      "doseNumber": 1,
+      "dueAt": {
+        "amount": 6,
+        "unit": "weeks"
+      },
+      "minimumAge": {
+        "amount": 6,
+        "unit": "weeks"
+      },
+      "upperAgeLimit": {
+        "amount": 2,
+        "unit": "years"
+      },
+      "note": "WHO's 2025 data records the NIP product as PCV10. NIP provides catch-up doses to infants up to 2 years of age.",
+      "sourceNote": "PIDSP Childhood Immunization Schedule 2027 (rev. Dec 2026), NIP calendar; minimum age and catch-up limit from PIDSP 2027, per-vaccine minimum-age and interval annotations; product from WHO WIISE country-reported immunization schedule for the Philippines, 2025"
+    },
+    {
+      "vaccine": "PCV",
+      "doseLabel": "2",
+      "doseNumber": 2,
+      "dueAt": {
+        "amount": 10,
+        "unit": "weeks"
+      },
+      "minimumAge": {
+        "amount": 6,
+        "unit": "weeks"
+      },
+      "minimumInterval": {
+        "amount": 4,
+        "unit": "weeks"
+      },
+      "upperAgeLimit": {
+        "amount": 2,
+        "unit": "years"
+      },
+      "note": "PIDSP states the PCV primary-series interval as a range, \"4-8 weeks\". The lower end of that range is used here as the minimum.",
+      "sourceNote": "PIDSP Childhood Immunization Schedule 2027 (rev. Dec 2026), NIP calendar; interval from PIDSP 2027, per-vaccine minimum-age and interval annotations"
+    },
+    {
+      "vaccine": "PCV",
+      "doseLabel": "3",
+      "doseNumber": 3,
+      "dueAt": {
+        "amount": 14,
+        "unit": "weeks"
+      },
+      "minimumAge": {
+        "amount": 6,
+        "unit": "weeks"
+      },
+      "minimumInterval": {
+        "amount": 4,
+        "unit": "weeks"
+      },
+      "upperAgeLimit": {
+        "amount": 2,
+        "unit": "years"
+      },
+      "note": "PIDSP states the PCV primary-series interval as a range, \"4-8 weeks\". The lower end of that range is used here as the minimum.",
+      "sourceNote": "PIDSP Childhood Immunization Schedule 2027 (rev. Dec 2026), NIP calendar; interval from PIDSP 2027, per-vaccine minimum-age and interval annotations"
+    },
+    {
+      "vaccine": "MMR",
+      "doseLabel": "1",
+      "doseNumber": 1,
+      "dueAt": {
+        "amount": 9,
+        "unit": "months"
+      },
+      "note": "NO MINIMUM AGE IS APPLIED TO THIS DOSE. PIDSP states a minimum age of 12 months for MMR generally, but the NIP gives the first dose at 9 months. Rather than flag every on-programme dose as invalid, this tool applies no minimum here. Check the DOH schedule.",
+      "sourceNote": "PIDSP Childhood Immunization Schedule 2027 (rev. Dec 2026), NIP calendar; conflict with the general minimum age in PIDSP 2027, per-vaccine minimum-age and interval annotations"
+    },
+    {
+      "vaccine": "MMR",
+      "doseLabel": "2",
+      "doseNumber": 2,
+      "dueAt": {
+        "amount": 12,
+        "unit": "months"
+      },
+      "minimumInterval": {
+        "amount": 4,
+        "unit": "weeks"
+      },
+      "note": "NIP may provide MMR catch-up until 2 years of age, and MR until 5 years, during catch-up campaigns.",
+      "sourceNote": "PIDSP Childhood Immunization Schedule 2027 (rev. Dec 2026), NIP calendar; minimum interval (MMR dose 1 to dose 2, 4 weeks) from PIDSP 2027, per-vaccine minimum-age and interval annotations"
+    },
+    {
+      "vaccine": "MR (school-based)",
+      "doseLabel": "1",
+      "doseNumber": 1,
+      "dueAt": {
+        "amount": 6,
+        "unit": "years"
+      },
+      "dueAtLatest": {
+        "amount": 7,
+        "unit": "years"
+      },
+      "note": "Delivered at Grade 1 by the School-based Immunization Program. The age range is WHO's country-reported figure for that grade.",
+      "sourceNote": "PIDSP Childhood Immunization Schedule 2027 (rev. Dec 2026), NIP calendar; ages from WHO WIISE country-reported immunization schedule for the Philippines, 2025"
+    },
+    {
+      "vaccine": "MR (school-based)",
+      "doseLabel": "2",
+      "doseNumber": 2,
+      "dueAt": {
+        "amount": 12,
+        "unit": "years"
+      },
+      "dueAtLatest": {
+        "amount": 13,
+        "unit": "years"
+      },
+      "note": "Delivered at Grade 7 by the School-based Immunization Program. The age range is WHO's country-reported figure for that grade.",
+      "sourceNote": "PIDSP Childhood Immunization Schedule 2027 (rev. Dec 2026), NIP calendar; ages from WHO WIISE country-reported immunization schedule for the Philippines, 2025"
+    },
+    {
+      "vaccine": "Td (school-based)",
+      "doseLabel": "1",
+      "doseNumber": 1,
+      "dueAt": {
+        "amount": 6,
+        "unit": "years"
+      },
+      "dueAtLatest": {
+        "amount": 7,
+        "unit": "years"
+      },
+      "note": "Delivered at Grade 1 by the School-based Immunization Program. No minimum age is applied: PIDSP states a minimum age of 7 years for Td, while the programme gives this dose from 6. Check the DOH schedule.",
+      "sourceNote": "PIDSP Childhood Immunization Schedule 2027 (rev. Dec 2026), NIP calendar; ages from WHO WIISE country-reported immunization schedule for the Philippines, 2025; conflict with the minimum age in PIDSP 2027, per-vaccine minimum-age and interval annotations"
+    },
+    {
+      "vaccine": "Td (school-based)",
+      "doseLabel": "2",
+      "doseNumber": 2,
+      "dueAt": {
+        "amount": 12,
+        "unit": "years"
+      },
+      "dueAtLatest": {
+        "amount": 13,
+        "unit": "years"
+      },
+      "note": "Delivered at Grade 7 by the School-based Immunization Program.",
+      "sourceNote": "PIDSP Childhood Immunization Schedule 2027 (rev. Dec 2026), NIP calendar; ages from WHO WIISE country-reported immunization schedule for the Philippines, 2025"
+    },
+    {
+      "vaccine": "HPV (school-based)",
+      "doseLabel": "Single",
+      "doseNumber": 1,
+      "dueAt": {
+        "amount": 9,
+        "unit": "years"
+      },
+      "minimumAge": {
+        "amount": 9,
+        "unit": "years"
+      },
+      "note": "WHO's 2025 data records HPV as subnational, for females, at Grade 4. PIDSP: \"A single-dose schedule is implemented as an alternative under the DOH school-based [program].\" Only that single dose is tracked here.",
+      "sourceNote": "PIDSP Childhood Immunization Schedule 2027 (rev. Dec 2026), NIP calendar; minimum age from PIDSP 2027, per-vaccine minimum-age and interval annotations; programme detail from WHO WIISE country-reported immunization schedule for the Philippines, 2025"
+    }
+  ]
+}

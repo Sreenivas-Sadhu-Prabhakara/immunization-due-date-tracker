@@ -1,0 +1,436 @@
+{
+  "id": "in-uip",
+  "name": "India — National Immunization Schedule (Universal Immunization Programme)",
+  "programme": "Universal Immunization Programme (UIP)",
+  "country": "India",
+  "sourceTitle": "Frequently Asked Questions on Immunization (For Program Managers) — Table 2: National Immunization Schedule",
+  "sourcePublisher": "Ministry of Health and Family Welfare, Government of India (published by JSI India)",
+  "sourceUrl": "https://nhm.gov.in/New_Updates_2018/NHM_Components/Immunization/Guildelines_for_immunization/FAQ_on_Immunization_for_Program_Manager-English.pdf",
+  "version": "2017, with three rows updated from WHO country-reported data for 2025",
+  "transcribedOn": "2026-12-15",
+  "statesMinimumIntervals": true,
+  "statesMinimumAges": false,
+  "sourceNotes": [
+    "THE SOURCE DOCUMENT IS FROM 2017. Three rows below follow WHO's country-reported data for India for 2025 instead, because the 2017 table and the 2025 data disagree: IPV (2 fractional doses in 2017, 3 in 2025), TT vs Td at 10 and 16 years, and Measles vs MR. Each of those rows says so in its own note. Verify all of them against the current published schedule.",
+    "Minimum intervals come from FAQ Q54, p.25, quoted in each row that uses one. The document states no minimum AGES, so a dose given before its scheduled age is flagged for checking rather than called invalid.",
+    "Upper age limits, FAQ Q29, pp.13-14: BCG up to 1 year; OPV up to 5 years; Measles/MR up to 5 years; DPT up to 7 years; JE up to 15 years. \"Only the above-mentioned vaccines have upper age limits.\"",
+    "FAQ Q54 on boosters: \"For booster doses, the recommended interval can be 6 months to more than one year after the primary doses.\" That is a recommended range, not a minimum, so no booster row below carries a minimum interval.",
+    "The source also states: \"There is no need to restart the series or schedule again in case a child has received some doses... If the child is brought late, give the next dose.\" This tool follows that rule — it never restarts a series.",
+    "Pentavalent, IPV, PCV and Rotavirus: if at least one dose was given before 1 year of age the remaining doses may be completed irrespective of age; if the first dose was not given before 1 year these cannot be given under UIP.",
+    "NOT INCLUDED: the TT/Td doses for pregnant women in Table 2 (this tool tracks children only); Vitamin A, which WHO lists at 9, 18, 24, 30, 36 and 42 months and which is not a vaccine; and HPV, which WHO's 2025 data flags as PLANNED rather than current."
+  ],
+  "doses": [
+    {
+      "vaccine": "BCG",
+      "doseLabel": "Single",
+      "doseNumber": 1,
+      "dueAt": {
+        "amount": 0,
+        "unit": "days"
+      },
+      "upperAgeLimit": {
+        "amount": 1,
+        "unit": "years"
+      },
+      "note": "If BCG is administered after one month of age the dose is 0.1 ml rather than 0.05 ml.",
+      "sourceNote": "Table 2: National Immunization Schedule, p.9; upper age limit from FAQ Q29, p.13"
+    },
+    {
+      "vaccine": "Hepatitis B",
+      "doseLabel": "Birth dose",
+      "doseNumber": 1,
+      "dueAt": {
+        "amount": 0,
+        "unit": "days"
+      },
+      "sourceNote": "Table 2: National Immunization Schedule, p.9"
+    },
+    {
+      "vaccine": "OPV",
+      "doseLabel": "Zero dose",
+      "doseNumber": 1,
+      "dueAt": {
+        "amount": 0,
+        "unit": "days"
+      },
+      "upperAgeLimit": {
+        "amount": 15,
+        "unit": "days"
+      },
+      "note": "The source gives the zero dose as \"at birth\", and separately \"OPV zero dose till 15 days of birth\".",
+      "sourceNote": "Table 2: National Immunization Schedule, p.9; 15-day limit from FAQ Q29, p.13"
+    },
+    {
+      "vaccine": "OPV",
+      "doseLabel": "First",
+      "doseNumber": 2,
+      "dueAt": {
+        "amount": 6,
+        "unit": "weeks"
+      },
+      "minimumInterval": {
+        "amount": 4,
+        "unit": "weeks"
+      },
+      "upperAgeLimit": {
+        "amount": 5,
+        "unit": "years"
+      },
+      "sourceNote": "Table 2: National Immunization Schedule, p.9; interval from FAQ Q54, p.25: \"There should be minimum 4 weeks of interval between administration of two doses of same multi-dose vaccine (like, Pentavalent and Rotavirus vaccines), except for PCV which is 2 months and JE vaccine which is 3 months.\""
+    },
+    {
+      "vaccine": "OPV",
+      "doseLabel": "Second",
+      "doseNumber": 3,
+      "dueAt": {
+        "amount": 10,
+        "unit": "weeks"
+      },
+      "minimumInterval": {
+        "amount": 4,
+        "unit": "weeks"
+      },
+      "upperAgeLimit": {
+        "amount": 5,
+        "unit": "years"
+      },
+      "sourceNote": "Table 2: National Immunization Schedule, p.9; interval from FAQ Q54, p.25: \"There should be minimum 4 weeks of interval between administration of two doses of same multi-dose vaccine (like, Pentavalent and Rotavirus vaccines), except for PCV which is 2 months and JE vaccine which is 3 months.\""
+    },
+    {
+      "vaccine": "OPV",
+      "doseLabel": "Third",
+      "doseNumber": 4,
+      "dueAt": {
+        "amount": 14,
+        "unit": "weeks"
+      },
+      "minimumInterval": {
+        "amount": 4,
+        "unit": "weeks"
+      },
+      "upperAgeLimit": {
+        "amount": 5,
+        "unit": "years"
+      },
+      "sourceNote": "Table 2: National Immunization Schedule, p.9; interval from FAQ Q54, p.25: \"There should be minimum 4 weeks of interval between administration of two doses of same multi-dose vaccine (like, Pentavalent and Rotavirus vaccines), except for PCV which is 2 months and JE vaccine which is 3 months.\""
+    },
+    {
+      "vaccine": "OPV",
+      "doseLabel": "Booster",
+      "doseNumber": 5,
+      "dueAt": {
+        "amount": 16,
+        "unit": "months"
+      },
+      "dueAtLatest": {
+        "amount": 24,
+        "unit": "months"
+      },
+      "upperAgeLimit": {
+        "amount": 5,
+        "unit": "years"
+      },
+      "note": "The source gives no minimum interval for a booster, only a recommended 6 months to more than a year after the primary doses.",
+      "sourceNote": "Table 2: National Immunization Schedule, p.9"
+    },
+    {
+      "vaccine": "Pentavalent (DPT-HepB-Hib)",
+      "doseLabel": "First",
+      "doseNumber": 1,
+      "dueAt": {
+        "amount": 6,
+        "unit": "weeks"
+      },
+      "sourceNote": "Table 2: National Immunization Schedule, p.9"
+    },
+    {
+      "vaccine": "Pentavalent (DPT-HepB-Hib)",
+      "doseLabel": "Second",
+      "doseNumber": 2,
+      "dueAt": {
+        "amount": 10,
+        "unit": "weeks"
+      },
+      "minimumInterval": {
+        "amount": 4,
+        "unit": "weeks"
+      },
+      "sourceNote": "Table 2: National Immunization Schedule, p.9; interval from FAQ Q54, p.25: \"There should be minimum 4 weeks of interval between administration of two doses of same multi-dose vaccine (like, Pentavalent and Rotavirus vaccines), except for PCV which is 2 months and JE vaccine which is 3 months.\""
+    },
+    {
+      "vaccine": "Pentavalent (DPT-HepB-Hib)",
+      "doseLabel": "Third",
+      "doseNumber": 3,
+      "dueAt": {
+        "amount": 14,
+        "unit": "weeks"
+      },
+      "minimumInterval": {
+        "amount": 4,
+        "unit": "weeks"
+      },
+      "sourceNote": "Table 2: National Immunization Schedule, p.9; interval from FAQ Q54, p.25: \"There should be minimum 4 weeks of interval between administration of two doses of same multi-dose vaccine (like, Pentavalent and Rotavirus vaccines), except for PCV which is 2 months and JE vaccine which is 3 months.\""
+    },
+    {
+      "vaccine": "Rotavirus",
+      "doseLabel": "First",
+      "doseNumber": 1,
+      "dueAt": {
+        "amount": 6,
+        "unit": "weeks"
+      },
+      "note": "Wherever applicable (phased introduction).",
+      "sourceNote": "Table 2: National Immunization Schedule, p.9"
+    },
+    {
+      "vaccine": "Rotavirus",
+      "doseLabel": "Second",
+      "doseNumber": 2,
+      "dueAt": {
+        "amount": 10,
+        "unit": "weeks"
+      },
+      "minimumInterval": {
+        "amount": 4,
+        "unit": "weeks"
+      },
+      "note": "Wherever applicable (phased introduction).",
+      "sourceNote": "Table 2: National Immunization Schedule, p.9; interval from FAQ Q54, p.25: \"There should be minimum 4 weeks of interval between administration of two doses of same multi-dose vaccine (like, Pentavalent and Rotavirus vaccines), except for PCV which is 2 months and JE vaccine which is 3 months.\""
+    },
+    {
+      "vaccine": "Rotavirus",
+      "doseLabel": "Third",
+      "doseNumber": 3,
+      "dueAt": {
+        "amount": 14,
+        "unit": "weeks"
+      },
+      "minimumInterval": {
+        "amount": 4,
+        "unit": "weeks"
+      },
+      "note": "Wherever applicable (phased introduction).",
+      "sourceNote": "Table 2: National Immunization Schedule, p.9; interval from FAQ Q54, p.25: \"There should be minimum 4 weeks of interval between administration of two doses of same multi-dose vaccine (like, Pentavalent and Rotavirus vaccines), except for PCV which is 2 months and JE vaccine which is 3 months.\""
+    },
+    {
+      "vaccine": "PCV",
+      "doseLabel": "First",
+      "doseNumber": 1,
+      "dueAt": {
+        "amount": 6,
+        "unit": "weeks"
+      },
+      "note": "Wherever applicable (phased introduction).",
+      "sourceNote": "Table 2: National Immunization Schedule, p.9"
+    },
+    {
+      "vaccine": "PCV",
+      "doseLabel": "Second",
+      "doseNumber": 2,
+      "dueAt": {
+        "amount": 14,
+        "unit": "weeks"
+      },
+      "minimumInterval": {
+        "amount": 2,
+        "unit": "months"
+      },
+      "note": "Wherever applicable (phased introduction). Q54 gives PCV an interval of 2 months rather than the general 4 weeks.",
+      "sourceNote": "Table 2: National Immunization Schedule, p.9; interval from FAQ Q54, p.25: \"There should be minimum 4 weeks of interval between administration of two doses of same multi-dose vaccine (like, Pentavalent and Rotavirus vaccines), except for PCV which is 2 months and JE vaccine which is 3 months.\""
+    },
+    {
+      "vaccine": "PCV",
+      "doseLabel": "Booster",
+      "doseNumber": 3,
+      "dueAt": {
+        "amount": 9,
+        "unit": "months"
+      },
+      "note": "Wherever applicable (phased introduction).",
+      "sourceNote": "Table 2: National Immunization Schedule, p.9"
+    },
+    {
+      "vaccine": "IPV (fractional)",
+      "doseLabel": "First",
+      "doseNumber": 1,
+      "dueAt": {
+        "amount": 6,
+        "unit": "weeks"
+      },
+      "note": "DISAGREEMENT BETWEEN SOURCES: the 2017 table lists 2 fractional doses, at 6 and 14 weeks. WHO's country-reported data for 2025 lists 3, at 6 weeks, 14 weeks and 9 months. The three doses below follow the 2025 data. Confirm which applies before giving a dose.",
+      "sourceNote": "WHO WIISE country-reported immunization schedule for India, 2025 (immunizationdata.who.int) (IPV_FRAC round 1); 2017 table at Table 2: National Immunization Schedule, p.9"
+    },
+    {
+      "vaccine": "IPV (fractional)",
+      "doseLabel": "Second",
+      "doseNumber": 2,
+      "dueAt": {
+        "amount": 14,
+        "unit": "weeks"
+      },
+      "minimumInterval": {
+        "amount": 4,
+        "unit": "weeks"
+      },
+      "note": "See the note on the first dose: the two sources disagree on how many fractional IPV doses the schedule has.",
+      "sourceNote": "WHO WIISE country-reported immunization schedule for India, 2025 (immunizationdata.who.int) (IPV_FRAC round 2); interval from FAQ Q54, p.25: \"There should be minimum 4 weeks of interval between administration of two doses of same multi-dose vaccine (like, Pentavalent and Rotavirus vaccines), except for PCV which is 2 months and JE vaccine which is 3 months.\""
+    },
+    {
+      "vaccine": "IPV (fractional)",
+      "doseLabel": "Third",
+      "doseNumber": 3,
+      "dueAt": {
+        "amount": 9,
+        "unit": "months"
+      },
+      "minimumInterval": {
+        "amount": 4,
+        "unit": "weeks"
+      },
+      "note": "This third dose is in WHO's 2025 country-reported data and is NOT in the 2017 table. Confirm before giving.",
+      "sourceNote": "WHO WIISE country-reported immunization schedule for India, 2025 (immunizationdata.who.int) (IPV_FRAC round 3); interval from FAQ Q54, p.25: \"There should be minimum 4 weeks of interval between administration of two doses of same multi-dose vaccine (like, Pentavalent and Rotavirus vaccines), except for PCV which is 2 months and JE vaccine which is 3 months.\""
+    },
+    {
+      "vaccine": "Measles-Rubella (MR)",
+      "doseLabel": "First",
+      "doseNumber": 1,
+      "dueAt": {
+        "amount": 9,
+        "unit": "months"
+      },
+      "dueAtLatest": {
+        "amount": 12,
+        "unit": "months"
+      },
+      "upperAgeLimit": {
+        "amount": 5,
+        "unit": "years"
+      },
+      "note": "The 2017 table prints this row as \"Measles/MR\"; WHO's 2025 country-reported data gives it as MR.",
+      "sourceNote": "Table 2: National Immunization Schedule, p.9; antigen name from WHO WIISE country-reported immunization schedule for India, 2025 (immunizationdata.who.int); upper age limit from FAQ Q29, p.13"
+    },
+    {
+      "vaccine": "Measles-Rubella (MR)",
+      "doseLabel": "Booster",
+      "doseNumber": 2,
+      "dueAt": {
+        "amount": 16,
+        "unit": "months"
+      },
+      "dueAtLatest": {
+        "amount": 24,
+        "unit": "months"
+      },
+      "minimumInterval": {
+        "amount": 4,
+        "unit": "weeks"
+      },
+      "upperAgeLimit": {
+        "amount": 5,
+        "unit": "years"
+      },
+      "sourceNote": "Table 2: National Immunization Schedule, p.9; antigen name from WHO WIISE country-reported immunization schedule for India, 2025 (immunizationdata.who.int); interval from FAQ Q54, p.25: \"There should be minimum 4 weeks of interval between administration of two doses of same multi-dose vaccine (like, Pentavalent and Rotavirus vaccines), except for PCV which is 2 months and JE vaccine which is 3 months.\""
+    },
+    {
+      "vaccine": "JE",
+      "doseLabel": "First",
+      "doseNumber": 1,
+      "dueAt": {
+        "amount": 9,
+        "unit": "months"
+      },
+      "dueAtLatest": {
+        "amount": 12,
+        "unit": "months"
+      },
+      "upperAgeLimit": {
+        "amount": 15,
+        "unit": "years"
+      },
+      "note": "JE vaccine is given only in endemic districts.",
+      "sourceNote": "Table 2: National Immunization Schedule, p.9; upper age limit from FAQ Q29, p.13"
+    },
+    {
+      "vaccine": "JE",
+      "doseLabel": "Second",
+      "doseNumber": 2,
+      "dueAt": {
+        "amount": 16,
+        "unit": "months"
+      },
+      "dueAtLatest": {
+        "amount": 24,
+        "unit": "months"
+      },
+      "minimumInterval": {
+        "amount": 3,
+        "unit": "months"
+      },
+      "upperAgeLimit": {
+        "amount": 15,
+        "unit": "years"
+      },
+      "note": "JE vaccine is given only in endemic districts. Q54 gives JE an interval of 3 months rather than the general 4 weeks.",
+      "sourceNote": "Table 2: National Immunization Schedule, p.9; interval from FAQ Q54, p.25: \"There should be minimum 4 weeks of interval between administration of two doses of same multi-dose vaccine (like, Pentavalent and Rotavirus vaccines), except for PCV which is 2 months and JE vaccine which is 3 months.\""
+    },
+    {
+      "vaccine": "DPT",
+      "doseLabel": "First booster",
+      "doseNumber": 1,
+      "dueAt": {
+        "amount": 16,
+        "unit": "months"
+      },
+      "dueAtLatest": {
+        "amount": 24,
+        "unit": "months"
+      },
+      "upperAgeLimit": {
+        "amount": 7,
+        "unit": "years"
+      },
+      "sourceNote": "Table 2: National Immunization Schedule, p.9; upper age limit from FAQ Q29, p.13"
+    },
+    {
+      "vaccine": "DPT",
+      "doseLabel": "Second booster",
+      "doseNumber": 2,
+      "dueAt": {
+        "amount": 5,
+        "unit": "years"
+      },
+      "dueAtLatest": {
+        "amount": 6,
+        "unit": "years"
+      },
+      "upperAgeLimit": {
+        "amount": 7,
+        "unit": "years"
+      },
+      "note": "The source gives no minimum interval for a booster, only a recommended 6 months to more than a year after the primary doses.",
+      "sourceNote": "Table 2: National Immunization Schedule, p.9; upper age limit from FAQ Q29, p.13"
+    },
+    {
+      "vaccine": "Td",
+      "doseLabel": "First",
+      "doseNumber": 1,
+      "dueAt": {
+        "amount": 10,
+        "unit": "years"
+      },
+      "note": "The 2017 table prints this row as TT. WHO's country-reported data for 2025 gives it as Td, consistent with the national TT-to-Td switch. Confirm which product the programme supplies.",
+      "sourceNote": "Table 2: National Immunization Schedule, p.9; antigen name from WHO WIISE country-reported immunization schedule for India, 2025 (immunizationdata.who.int)"
+    },
+    {
+      "vaccine": "Td",
+      "doseLabel": "Second",
+      "doseNumber": 2,
+      "dueAt": {
+        "amount": 16,
+        "unit": "years"
+      },
+      "note": "The 2017 table prints this row as TT; WHO's 2025 data gives Td. See the note on the first dose.",
+      "sourceNote": "Table 2: National Immunization Schedule, p.9; antigen name from WHO WIISE country-reported immunization schedule for India, 2025 (immunizationdata.who.int)"
+    }
+  ]
+}

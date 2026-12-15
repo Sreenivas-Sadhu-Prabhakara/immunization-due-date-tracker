@@ -1,0 +1,8 @@
+:root{--tool:#1d4ed8}
+
+/* The rule tables on this page are wide and full of prose, which overflows a
+   phone. Scroll them sideways inside their own box rather than pushing the
+   whole page out. */
+.tablewrap{ overflow-x:auto; -webkit-overflow-scrolling:touch; margin:14px 0; }
+.tablewrap .breakdown{ min-width:34rem; margin:0; }
+.tablewrap .breakdown th, .tablewrap .breakdown td{ padding:8px 10px; vertical-align:top; }

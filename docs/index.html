@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Immunization due-date tracker for clinics and parents · Open MSME</title>
+<meta name="description" content="Free offline Android and iOS app: enter a child's date of birth and get their whole vaccine schedule — earliest valid date, due date and overdue date for every dose, catch-up for a child who started late, and a digital immunization card. Every schedule says which published document it came from. All data stays on the device.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Immunization due-date tracker for clinics and parents">
+<meta property="og:description" content="One date of birth in, a whole dated schedule out — with catch-up, dose windows, and a published source named for every single row.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<script src="assets/theme-init.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <span class="dot"></span>
+      <b>Open MSME</b>
+      <span class="tag">immunization due dates</span>
+    </a>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" data-themer type="button">Theme</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Health &amp; clinics · India + Philippines</div>
+      <h1>Immunization due-date tracker</h1>
+      <p class="lede">Type a child&rsquo;s date of birth and the whole schedule comes out dated &mdash; the earliest date each dose may be given, the date it is due, and the date it is late. It catches up a child who started years behind, and it flags a dose given too early instead of quietly accepting it.</p>
+      <div class="who">
+        <span class="pill">Pediatric and GP clinics, health stations, and parents</span>
+        <span class="pill reg">UIP · IAP · PH NIP</span>
+        <span class="pill reg">On-device only</span>
+        <span class="pill reg">No account</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="card">
+
+      <div class="note">
+        <p><strong>A wrong due date sends a real child for a real injection at the wrong interval.</strong> This app computes dates from a schedule <em>data file</em>, never from rules written into the code. Every schedule carries the document it was transcribed from, that document&rsquo;s publisher, its version and the date it was transcribed; every single row records where in that document it was read; and the app shows all of it on screen next to the dates. <strong>The clinic is responsible for verifying the loaded schedule against the current published schedule before giving a dose.</strong></p>
+      </div>
+
+      <div class="prose">
+        <h2>What it does</h2>
+        <p>A clinic nurse has a queue, a parent has a paper card with some dates on it, and somebody has to work out what is owed today. That is the whole job, and it is arithmetic nobody should be doing in their head at a counter.</p>
+        <p>Enter the date of birth, pick a schedule, and the app dates every dose in it. For each one it keeps <strong>three dates apart</strong>, because conflating them is exactly how a child ends up injected at the wrong interval:</p>
+        <ul>
+          <li><strong>The earliest this child may receive it</strong> &mdash; the minimum age the schedule states, or the minimum interval after the dose actually given before it, whichever is later.</li>
+          <li><strong>The date the schedule says it is due</strong> &mdash; the date of birth plus the published age, which never moves.</li>
+          <li><strong>The date it counts as overdue</strong> &mdash; the end of the published range where the schedule gives one, otherwise a grace period that is clearly labelled as the app&rsquo;s own setting, because no published schedule states one.</li>
+        </ul>
+
+        <h2>Catch-up is the same arithmetic, not a separate mode</h2>
+        <p>A two-year-old arrives with nothing recorded. Every dose is overdue &mdash; but only the <em>first</em> dose of each vaccine can actually be given today, and the app says so rather than listing six injections.</p>
+        <p>Record pentavalent dose 1 today and dose 2 immediately moves to today plus the minimum interval the schedule states, because each dose&rsquo;s earliest date is measured from the dose <em>actually given</em> before it, not from the date it should have been given. The published due age stays on screen next to it, unchanged, so you can see both how late the child is and what is safe to give.</p>
+        <p>No series is ever restarted. Both source documents say so explicitly &mdash; the Indian FAQ: <em>&ldquo;There is no need to restart the series or schedule again in case a child has received some doses&hellip; If the child is brought late, give the next dose.&rdquo;</em></p>
+
+        <h2>A dose given early is flagged, never silently accepted</h2>
+        <p>Where the schedule <strong>states</strong> a minimum age or a minimum interval and the dose was recorded before it, the dose is marked <strong>invalid</strong>, with how many days too soon and a note that it may have to be repeated.</p>
+        <p>Where the schedule <strong>states no minimum</strong> &mdash; which is most of the IAP timetable, because that document prints ages only &mdash; the app cannot tell you whether the dose counts. So it says that, in those words, and asks you to check the published schedule. It does not guess in either direction, and it never marks such a dose simply &ldquo;given&rdquo;.</p>
+        <p>The form shows you this <em>before</em> you save, because once an entry is appended it cannot be edited.</p>
+
+        <h2>The register is append-only</h2>
+        <p>An immunization entry is a medical record. Nothing here is ever edited and nothing is ever deleted. A correction is a <strong>new entry</strong> that references the one it corrects and has to say why; the original stays in the history and stays readable. A dose that turns out not to have been given is withdrawn by an amendment, which takes it out of the record without removing the fact that it was once written there.</p>
+        <p>Two dates are kept for every entry and they are not the same thing. The <strong>day the dose was given</strong> may be in the past &mdash; transcribing a paper card is the normal case &mdash; but never in the future. The <strong>day the entry was written</strong> comes from the device clock and is never typed, so the audit trail cannot be back-dated even when the clinical date legitimately is historic.</p>
+      </div>
+
+      <h2>Schedules, and where they came from</h2>
+      <div class="prose">
+        <p>Three schedules ship with the app. <strong>None of them was written from memory.</strong> Each was transcribed from a document that was retrieved and read, and each file says which.</p>
+      </div>
+      <div class="tablewrap">
+      <table class="breakdown">
+        <thead>
+          <tr><th>File</th><th>Source document</th><th>Publisher</th><th>Version</th><th class="num">Doses</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>in-uip</code></td>
+            <td>Frequently Asked Questions on Immunization (For Program Managers) &mdash; Table 2: National Immunization Schedule, p.9</td>
+            <td>Ministry of Health and Family Welfare, Government of India (published by JSI India)</td>
+            <td>2017, three rows updated from WHO country-reported data for 2025</td>
+            <td class="num">27</td>
+          </tr>
+          <tr>
+            <td><code>in-iap</code></td>
+            <td>Table I &mdash; IAP Immunization Timetable 2020/21: IAP Recommended Vaccines for Routine Use</td>
+            <td>Indian Academy of Pediatrics, Advisory Committee on Vaccines and Immunization Practices (ACVIP)</td>
+            <td>2020/21</td>
+            <td class="num">39</td>
+          </tr>
+          <tr>
+            <td><code>ph-nip</code></td>
+            <td>Childhood Immunization Schedule 2027 (rev. December 2026), National Immunization Program rows</td>
+            <td>PIDSP with the Philippine Pediatric Society and the Philippine Foundation for Vaccination &mdash; <strong>not</strong> the Department of Health</td>
+            <td>PIDSP 2027, cross-checked against WHO country-reported data for 2025</td>
+            <td class="num">20</td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+
+      <div class="note">
+        <p><strong>Read these before relying on a date.</strong> UIP, IAP and the Philippine NIP (formerly EPI) are real programmes, named here as such &mdash; but what this app holds is a transcription of a published table, not a programme&rsquo;s own data feed.</p>
+        <p><strong>The Indian UIP document is from 2017.</strong> On three points it disagrees with WHO&rsquo;s country-reported data for India for 2025, and on those three the file follows the 2025 data and says so in the affected rows: fractional IPV (two doses in 2017, three in 2025), TT versus Td at 10 and 16 years, and Measles versus MR. Confirm all three locally.</p>
+        <p><strong>The IAP timetable is 2020/21</strong>, the newest published on acvip.org at the time of transcription. Its PDF is a scanned image with no text layer, so the rows were read visually from the rendered page.</p>
+        <p><strong>No DOH document could be retrieved for the Philippines.</strong> doh.gov.ph refused every automated request. The Philippine file is PIDSP&rsquo;s published calendar plus WHO&rsquo;s country-reported data, which agree on every row, and it is labelled that way everywhere &mdash; its own <code>sourcePublisher</code> field reads &ldquo;NOT the Department of Health&rdquo;. Verify it against the DOH National Immunization Program schedule.</p>
+      </div>
+
+      <h2>The named rules the engine implements</h2>
+      <div class="tablewrap">
+      <table class="breakdown">
+        <thead><tr><th>Rule</th><th>Where it comes from</th><th>How it is used</th></tr></thead>
+        <tbody>
+          <tr><td>Minimum 4 weeks between two doses of the same multi-dose vaccine</td><td>UIP: FAQ Q54, p.25, quoted verbatim in each row that uses it</td><td>A dose given sooner is marked invalid</td></tr>
+          <tr><td>PCV: 2 months instead of 4 weeks</td><td>UIP: FAQ Q54, p.25</td><td>Calendar months, not 61 days</td></tr>
+          <tr><td>JE: 3 months instead of 4 weeks</td><td>UIP: FAQ Q54, p.25</td><td>Calendar months</td></tr>
+          <tr><td>Upper age limits: BCG 1 y, OPV 5 y, Measles/MR 5 y, DPT 7 y, JE 15 y</td><td>UIP: FAQ Q29, pp.13&ndash;14</td><td>An outstanding dose past its limit says so, so nobody is sent to ask for a dose the programme will not give</td></tr>
+          <tr><td>Never restart an interrupted series</td><td>UIP FAQ Q54; PIDSP &ldquo;resume without repeating previous doses&rdquo;</td><td>The engine has no concept of restarting a series</td></tr>
+          <tr><td>DTP / polio / Hib / PCV primary series: 4 weeks</td><td>PIDSP 2027 per-vaccine annotations</td><td>Applied to the Philippine pentavalent, bOPV, IPV and PCV rows</td></tr>
+          <tr><td>MMR dose 1 to dose 2: 4 weeks</td><td>PIDSP 2027</td><td>Applied to the Philippine MMR row</td></tr>
+          <tr><td>Minimum ages: BCG and HepB at birth, DTP/polio/PCV 6 weeks, HPV 9 years</td><td>PIDSP 2027</td><td>Earliest valid date; a dose before it is invalid</td></tr>
+          <tr><td>Booster interval &ldquo;6 months to more than one year after the primary doses&rdquo;</td><td>UIP: FAQ Q54</td><td><strong>Not</strong> used as a minimum &mdash; it is a recommended range, so no booster row carries one</td></tr>
+          <tr><td>Grace period before &ldquo;overdue&rdquo;</td><td><strong>Nobody.</strong> No published schedule states one</td><td>This app&rsquo;s own setting, default 14 days, editable and labelled as the app&rsquo;s. Where a schedule gives a range (&ldquo;16&ndash;24 months&rdquo;) the range wins and the setting is ignored</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h2>Worked example: a child who started late</h2>
+      <div class="prose">
+        <p>A child born <strong>15 January 2026</strong> is brought to the clinic on <strong>15 January 2028</strong>, two years old, with nothing recorded, and is followed on the UIP schedule.</p>
+        <ul>
+          <li>Every dose is <strong>overdue</strong>. But only the first dose of each vaccine can be given today &mdash; pentavalent 2 and 3 cannot, because pentavalent 1 has not been given, and the app shows them as waiting on it rather than as something to do now.</li>
+          <li>BCG is overdue <em>and</em> carries the note that UIP states an upper age limit of 1 year for it, so the clinic is not sent to ask for a dose the programme may not supply.</li>
+          <li>Pentavalent 1 is recorded as given today. Pentavalent 2 immediately becomes <strong>12 February 2028</strong> &mdash; 28 days later, from FAQ Q54 &mdash; not 26 March 2026, which is what its published 10-week age works out to. The published age stays on screen next to it.</li>
+          <li>Record pentavalent 2 on that date and pentavalent 3 becomes <strong>11 March 2028</strong>. The chain walks forward one dose at a time, from real dates.</li>
+          <li>PCV 2 moves by <strong>two calendar months</strong>, not 28 days, because Q54 gives PCV its own interval. JE 2 moves by three.</li>
+        </ul>
+
+        <h2>Why the dates are not <code>DateTime</code></h2>
+        <p>A local <code>DateTime</code> carries a time zone. Adding seven days to one across a daylight-saving boundary moves the clock by 7 &times; 24 hours, which can land on the day before or the day after the day you meant. One day either way is a real child injected at the wrong interval.</p>
+        <p>So every clinical date in this app is a <code>CalendarDate</code> &mdash; year, month, day, nothing else &mdash; and the arithmetic underneath uses <code>DateTime.utc</code>, which has no daylight saving anywhere, purely as a calendar table. No UTC instant ever escapes that file. The round trip is tested for <strong>every day from 1900 to 2100</strong>.</p>
+        <p>Weeks and months are also kept apart, because they are different arithmetic. &ldquo;6 weeks&rdquo; is exactly 42 days. &ldquo;9 months&rdquo; is the same date nine months on, which is 273 days from 15 January and 275 from 15 April. The schedule files record which unit each row uses, and the engine never converts between them.</p>
+      </div>
+
+      <h2>What it is</h2>
+      <div class="featgrid">
+        <div class="feat">
+          <h3>A whole schedule from one date</h3>
+          <p>Type the date of birth, pick a schedule, and every dose is dated &mdash; earliest, due and overdue, each one separately.</p>
+        </div>
+        <div class="feat">
+          <h3>Catch-up that works forward</h3>
+          <p>Each dose&rsquo;s earliest date is measured from the dose actually given before it. No series is ever restarted.</p>
+        </div>
+        <div class="feat">
+          <h3>Early doses flagged</h3>
+          <p>Before a stated minimum: invalid, with how many days. Where no minimum is stated: flagged for checking, and said so plainly.</p>
+        </div>
+        <div class="feat">
+          <h3>Every row cites its source</h3>
+          <p>Tap a dose and it tells you which document, which page, which question number its dates were read from.</p>
+        </div>
+        <div class="feat">
+          <h3>Append-only record</h3>
+          <p>Nothing is edited or deleted. A correction is a new entry with a reason, and the original stays in the history.</p>
+        </div>
+        <div class="feat">
+          <h3>A digital card with QR</h3>
+          <p>The doses this device recorded, as text and as a QR code generated on the device. Unsigned, and labelled as such.</p>
+        </div>
+        <div class="feat">
+          <h3>Nothing leaves the device</h3>
+          <p>No account, no server, no sync, no analytics, no network calls, no fonts fetched. A test fails the build if that changes.</p>
+        </div>
+        <div class="feat">
+          <h3>Swap the schedule</h3>
+          <p>A schedule is a JSON file. Replace it with your own &mdash; the parser refuses one that does not say where it came from.</p>
+        </div>
+      </div>
+
+      <div class="note">
+        <p><strong>The QR code is not proof of anything.</strong> It is <strong>not signed</strong>. The payload&rsquo;s first line is literally <code>OPENMSME-IMM-CARD/1 UNSIGNED</code>, the card prints &ldquo;Unsigned &middot; a copy of the record, not proof of it&rdquo; under the code, and the notice travels inside the payload. Anyone can generate a QR code containing any text, including this exact format with different dates, so scanning one tells you what <em>some</em> device recorded and nothing about who issued it. The paper card and the clinic register remain the record.</p>
+        <p>A signature would only mean something if the clinic reading it already trusted the key that made it, which needs key distribution this offline, account-free tool does not have. An unsigned card that says so is safer than a signed one that looks authoritative while the reader has no way to check the key.</p>
+      </div>
+
+      <h2>Build &amp; run</h2>
+      <div class="prose">
+        <p>Flutter 3.44 or newer with Dart 3.12. The repository holds no <code>android/</code> or <code>ios/</code> folder, because none was needed to build and test the thing itself &mdash; generate them to run on a device.</p>
+      </div>
+<pre><code>git clone https://github.com/sreenivas-sadhu-prabhakara/immunization-due-date-tracker.git
+cd immunization-due-date-tracker
+
+flutter pub get
+flutter test                # the engine, the dates, the register, the shipped schedules
+flutter analyze
+dart format --output=none --set-exit-if-changed .
+
+flutter create --platforms=android,ios .   # only needed to run on a device
+flutter run
+flutter build apk --release</code></pre>
+
+      <h2>Who can read the data</h2>
+      <div class="prose">
+        <p>Everything the app holds &mdash; names, dates of birth, guardians and doses &mdash; is written to one store on the device and nowhere else. There is no account, no server, no sync, no analytics and no automatic backup, and the app makes no network calls at all.</p>
+        <p><strong>Who can read it:</strong> anyone who can unlock the device and open the app; on a rooted or jailbroken device, anything with file access; and whoever can read a device backup, since a backup copies the store wherever the backup goes. The app adds <strong>no password of its own</strong> &mdash; the device lock screen is the only thing protecting it. &ldquo;Copy card text&rdquo; puts the record on the system clipboard, after which this app no longer controls where it goes. Uninstalling the app deletes the register.</p>
+      </div>
+
+      <div class="note">
+        <p><strong>What this app does not do.</strong> It is <strong>not a source of truth for any immunization schedule</strong>. It reads a transcription of a published table and shows you which one. Verify it.</p>
+        <p>It is <strong>not medical advice</strong> and does not decide whether a child should be vaccinated. It computes dates. Contraindications, catch-up judgement calls, a child who is unwell, a vaccine that is out of stock &mdash; none of that is in here.</p>
+        <p>There are <strong>no reminders, notifications, SMS or calls</strong>. The app never contacts anybody; a clinic that wants to call a parent reads the overdue list and calls them. There is <strong>no cloud sync and no backup</strong> &mdash; the register lives on one device, and if that device is lost, wiped or reset, it goes with it.</p>
+        <p>There is no stock tracking, no AEFI reporting, no coverage reporting and no national-register integration. The app invents no identifier beyond its own internal ids and makes <strong>no claim about any national register</strong>. Maternal TT/Td doses, which both source schedules include, are deliberately left out: this tool is for children. The IAP influenza row&rsquo;s yearly repeats are shown as the document&rsquo;s own note rather than generated as dates the document does not give. The interface is English only.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>

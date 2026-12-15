@@ -1,0 +1,472 @@
+{
+  "id": "in-iap",
+  "name": "India — IAP Immunization Timetable (ACVIP recommended vaccines for routine use)",
+  "programme": "Indian Academy of Pediatrics (IAP) ACVIP schedule",
+  "country": "India",
+  "sourceTitle": "Table I — IAP Immunization Timetable 2020/21: IAP Recommended Vaccines for Routine Use",
+  "sourcePublisher": "Indian Academy of Pediatrics, Advisory Committee on Vaccines and Immunization Practices (ACVIP)",
+  "sourceUrl": "https://acvip.org/files/e7HEGgDSU8MZ-ACVIP-TABLE-2020-2021.pdf",
+  "version": "2020/21",
+  "transcribedOn": "2026-12-15",
+  "statesMinimumIntervals": false,
+  "statesMinimumAges": false,
+  "sourceNotes": [
+    "2020/21 IS THE NEWEST SCHEDULE PUBLISHED ON acvip.org at the time of transcription. It is several years old. Check acvip.org for a newer timetable before relying on these dates.",
+    "The published table gives AGES ONLY. It states no minimum age and no minimum interval for any row except HPV. This tool therefore cannot tell you whether a dose given earlier than the age below still counts — it flags such a dose for you to check against the published schedule instead of calling it valid or invalid.",
+    "The table footnote reads: \"Age in completed weeks/months/years.\"",
+    "The source PDF is a scanned image with no text layer. These rows were transcribed by reading the rendered page. Check them against the PDF before relying on them.",
+    "This is the IAP's recommendation for routine use in practice. It is not the Government of India's UIP schedule — for that, load the UIP schedule instead.",
+    "NOT INCLUDED: a second HPV dose. The table gives one HPV row, at 10-12 years, with its dosing described in the comment carried on that row. No age for a second dose is printed, so none is invented here."
+  ],
+  "doses": [
+    {
+      "vaccine": "BCG",
+      "doseLabel": "Single",
+      "doseNumber": 1,
+      "dueAt": {
+        "amount": 0,
+        "unit": "days"
+      },
+      "note": "BCG: before discharge.",
+      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+    },
+    {
+      "vaccine": "OPV",
+      "doseLabel": "Birth dose",
+      "doseNumber": 1,
+      "dueAt": {
+        "amount": 0,
+        "unit": "days"
+      },
+      "note": "OPV: as soon as possible after birth.",
+      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+    },
+    {
+      "vaccine": "Hepatitis B",
+      "doseLabel": "1 (BD)",
+      "doseNumber": 1,
+      "dueAt": {
+        "amount": 0,
+        "unit": "days"
+      },
+      "note": "Hep B should be administered within 24 hours of birth.",
+      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+    },
+    {
+      "vaccine": "Hepatitis B",
+      "doseLabel": "2",
+      "doseNumber": 2,
+      "dueAt": {
+        "amount": 6,
+        "unit": "weeks"
+      },
+      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+    },
+    {
+      "vaccine": "Hepatitis B",
+      "doseLabel": "3",
+      "doseNumber": 3,
+      "dueAt": {
+        "amount": 10,
+        "unit": "weeks"
+      },
+      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+    },
+    {
+      "vaccine": "Hepatitis B",
+      "doseLabel": "4",
+      "doseNumber": 4,
+      "dueAt": {
+        "amount": 14,
+        "unit": "weeks"
+      },
+      "note": "An additional 4th dose of Hep B vaccine is safe and is permitted as a component of a combination vaccine.",
+      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+    },
+    {
+      "vaccine": "DTwP/DTaP",
+      "doseLabel": "1",
+      "doseNumber": 1,
+      "dueAt": {
+        "amount": 6,
+        "unit": "weeks"
+      },
+      "note": "DTwP or DTaP may be administered in primary immunization.",
+      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+    },
+    {
+      "vaccine": "DTwP/DTaP",
+      "doseLabel": "2",
+      "doseNumber": 2,
+      "dueAt": {
+        "amount": 10,
+        "unit": "weeks"
+      },
+      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+    },
+    {
+      "vaccine": "DTwP/DTaP",
+      "doseLabel": "3",
+      "doseNumber": 3,
+      "dueAt": {
+        "amount": 14,
+        "unit": "weeks"
+      },
+      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+    },
+    {
+      "vaccine": "DTwP/DTaP",
+      "doseLabel": "B1",
+      "doseNumber": 4,
+      "dueAt": {
+        "amount": 16,
+        "unit": "months"
+      },
+      "dueAtLatest": {
+        "amount": 18,
+        "unit": "months"
+      },
+      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+    },
+    {
+      "vaccine": "DTwP/DTaP",
+      "doseLabel": "B2",
+      "doseNumber": 5,
+      "dueAt": {
+        "amount": 4,
+        "unit": "years"
+      },
+      "dueAtLatest": {
+        "amount": 6,
+        "unit": "years"
+      },
+      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+    },
+    {
+      "vaccine": "IPV",
+      "doseLabel": "1",
+      "doseNumber": 1,
+      "dueAt": {
+        "amount": 6,
+        "unit": "weeks"
+      },
+      "note": "IPV: 6-10-14 weeks is the recommended schedule. If IPV, as part of a hexavalent combination vaccine, is unaffordable, the infant should be sent to a government facility for primary immunization as per UIP schedule.",
+      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+    },
+    {
+      "vaccine": "IPV",
+      "doseLabel": "2",
+      "doseNumber": 2,
+      "dueAt": {
+        "amount": 10,
+        "unit": "weeks"
+      },
+      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+    },
+    {
+      "vaccine": "IPV",
+      "doseLabel": "3",
+      "doseNumber": 3,
+      "dueAt": {
+        "amount": 14,
+        "unit": "weeks"
+      },
+      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+    },
+    {
+      "vaccine": "IPV",
+      "doseLabel": "B1",
+      "doseNumber": 4,
+      "dueAt": {
+        "amount": 16,
+        "unit": "months"
+      },
+      "dueAtLatest": {
+        "amount": 18,
+        "unit": "months"
+      },
+      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+    },
+    {
+      "vaccine": "IPV",
+      "doseLabel": "B2",
+      "doseNumber": 5,
+      "dueAt": {
+        "amount": 4,
+        "unit": "years"
+      },
+      "dueAtLatest": {
+        "amount": 6,
+        "unit": "years"
+      },
+      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+    },
+    {
+      "vaccine": "Hib",
+      "doseLabel": "1",
+      "doseNumber": 1,
+      "dueAt": {
+        "amount": 6,
+        "unit": "weeks"
+      },
+      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+    },
+    {
+      "vaccine": "Hib",
+      "doseLabel": "2",
+      "doseNumber": 2,
+      "dueAt": {
+        "amount": 10,
+        "unit": "weeks"
+      },
+      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+    },
+    {
+      "vaccine": "Hib",
+      "doseLabel": "3",
+      "doseNumber": 3,
+      "dueAt": {
+        "amount": 14,
+        "unit": "weeks"
+      },
+      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+    },
+    {
+      "vaccine": "Hib",
+      "doseLabel": "B1",
+      "doseNumber": 4,
+      "dueAt": {
+        "amount": 16,
+        "unit": "months"
+      },
+      "dueAtLatest": {
+        "amount": 18,
+        "unit": "months"
+      },
+      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+    },
+    {
+      "vaccine": "Rotavirus",
+      "doseLabel": "1",
+      "doseNumber": 1,
+      "dueAt": {
+        "amount": 6,
+        "unit": "weeks"
+      },
+      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+    },
+    {
+      "vaccine": "Rotavirus",
+      "doseLabel": "2",
+      "doseNumber": 2,
+      "dueAt": {
+        "amount": 10,
+        "unit": "weeks"
+      },
+      "note": "RV1: 2-dose schedule; all other rotavirus brands: 3-dose schedule.",
+      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+    },
+    {
+      "vaccine": "Rotavirus",
+      "doseLabel": "3",
+      "doseNumber": 3,
+      "dueAt": {
+        "amount": 14,
+        "unit": "weeks"
+      },
+      "note": "RV1: 2-dose schedule; all other rotavirus brands: 3-dose schedule. Not given if the brand used is RV1.",
+      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+    },
+    {
+      "vaccine": "PCV",
+      "doseLabel": "1",
+      "doseNumber": 1,
+      "dueAt": {
+        "amount": 6,
+        "unit": "weeks"
+      },
+      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+    },
+    {
+      "vaccine": "PCV",
+      "doseLabel": "2",
+      "doseNumber": 2,
+      "dueAt": {
+        "amount": 10,
+        "unit": "weeks"
+      },
+      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+    },
+    {
+      "vaccine": "PCV",
+      "doseLabel": "3",
+      "doseNumber": 3,
+      "dueAt": {
+        "amount": 14,
+        "unit": "weeks"
+      },
+      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+    },
+    {
+      "vaccine": "PCV",
+      "doseLabel": "Booster",
+      "doseNumber": 4,
+      "dueAt": {
+        "amount": 15,
+        "unit": "months"
+      },
+      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+    },
+    {
+      "vaccine": "Influenza (IIV)",
+      "doseLabel": "1",
+      "doseNumber": 1,
+      "dueAt": {
+        "amount": 6,
+        "unit": "months"
+      },
+      "note": "Uniform dose of 0.5 ml for DCGI approved brands.",
+      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+    },
+    {
+      "vaccine": "Influenza (IIV)",
+      "doseLabel": "2",
+      "doseNumber": 2,
+      "dueAt": {
+        "amount": 7,
+        "unit": "months"
+      },
+      "note": "To be repeated every year, in pre-monsoon period, till 5 y of age. This tool tracks the two doses the table prints; the yearly repeats are not generated.",
+      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+    },
+    {
+      "vaccine": "Typhoid conjugate vaccine",
+      "doseLabel": "Single",
+      "doseNumber": 1,
+      "dueAt": {
+        "amount": 6,
+        "unit": "months"
+      },
+      "dueAtLatest": {
+        "amount": 9,
+        "unit": "months"
+      },
+      "note": "As of available data, there is no recommendation for a booster dose.",
+      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+    },
+    {
+      "vaccine": "MMR",
+      "doseLabel": "1",
+      "doseNumber": 1,
+      "dueAt": {
+        "amount": 9,
+        "unit": "months"
+      },
+      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+    },
+    {
+      "vaccine": "MMR",
+      "doseLabel": "2",
+      "doseNumber": 2,
+      "dueAt": {
+        "amount": 15,
+        "unit": "months"
+      },
+      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+    },
+    {
+      "vaccine": "MMR",
+      "doseLabel": "3",
+      "doseNumber": 3,
+      "dueAt": {
+        "amount": 4,
+        "unit": "years"
+      },
+      "dueAtLatest": {
+        "amount": 6,
+        "unit": "years"
+      },
+      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+    },
+    {
+      "vaccine": "Hepatitis A",
+      "doseLabel": "1",
+      "doseNumber": 1,
+      "dueAt": {
+        "amount": 12,
+        "unit": "months"
+      },
+      "note": "Single dose for live attenuated vaccine.",
+      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+    },
+    {
+      "vaccine": "Hepatitis A",
+      "doseLabel": "2",
+      "doseNumber": 2,
+      "dueAt": {
+        "amount": 18,
+        "unit": "months"
+      },
+      "dueAtLatest": {
+        "amount": 19,
+        "unit": "months"
+      },
+      "note": "Only for inactivated Hep A vaccine.",
+      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+    },
+    {
+      "vaccine": "Varicella",
+      "doseLabel": "1",
+      "doseNumber": 1,
+      "dueAt": {
+        "amount": 15,
+        "unit": "months"
+      },
+      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+    },
+    {
+      "vaccine": "Varicella",
+      "doseLabel": "2",
+      "doseNumber": 2,
+      "dueAt": {
+        "amount": 18,
+        "unit": "months"
+      },
+      "dueAtLatest": {
+        "amount": 19,
+        "unit": "months"
+      },
+      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+    },
+    {
+      "vaccine": "Tdap",
+      "doseLabel": "Single",
+      "doseNumber": 1,
+      "dueAt": {
+        "amount": 10,
+        "unit": "years"
+      },
+      "dueAtLatest": {
+        "amount": 12,
+        "unit": "years"
+      },
+      "note": "Tdap is to be administered even if it has been administered earlier (as DTP-B2).",
+      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+    },
+    {
+      "vaccine": "HPV",
+      "doseLabel": "1",
+      "doseNumber": 1,
+      "dueAt": {
+        "amount": 10,
+        "unit": "years"
+      },
+      "dueAtLatest": {
+        "amount": 12,
+        "unit": "years"
+      },
+      "note": "HPV: 2 doses at 6 mo interval between 9-14 y; 3 doses: from 15 y or immunocompromised of any age (0-1-6 mo for HPV2, 0-2-6 mo for HPV4). The table prints no age for the later doses, so this tool tracks only the first.",
+      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+# Static analysis for `flutter analyze`. The Flutter lint set, plus a few rules
+# that matter in a tool that computes clinical dates.
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  language:
+    strict-casts: true
+    strict-raw-types: true
+
+linter:
+  rules:
+    # A vaccine due date must never be computed on a floating-point number or an
+    # implicitly-converted value.
+    - avoid_dynamic_calls
+    - prefer_final_locals
+    - unnecessary_parenthesis
+    - always_declare_return_types

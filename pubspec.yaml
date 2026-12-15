@@ -1,0 +1,25 @@
+name: immunization_tracker
+description: "Offline immunization due-date tracker: generate a child's vaccine schedule from date of birth, see what is due and overdue, and hold a digital immunization card. Nothing leaves the device."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.12.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Each of these does something the app cannot do itself; see the README.
+  shared_preferences: ^2.5.6
+  qr: ^4.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/schedules/
