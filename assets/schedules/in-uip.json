@@ -6,7 +6,7 @@
   "sourceTitle": "Frequently Asked Questions on Immunization (For Program Managers) — Table 2: National Immunization Schedule",
   "sourcePublisher": "Ministry of Health and Family Welfare, Government of India (published by JSI India)",
   "sourceUrl": "https://nhm.gov.in/New_Updates_2018/NHM_Components/Immunization/Guildelines_for_immunization/FAQ_on_Immunization_for_Program_Manager-English.pdf",
-  "version": "2017, with three rows updated from WHO country-reported data for 2025",
+  "version": "2017, with three rows updated from WHO country-reported data for 2025; HPV row from the Government of India launch document of 28 February 2026",
   "transcribedOn": "2026-12-15",
   "statesMinimumIntervals": true,
   "statesMinimumAges": false,
@@ -17,7 +17,8 @@
     "FAQ Q54 on boosters: \"For booster doses, the recommended interval can be 6 months to more than one year after the primary doses.\" That is a recommended range, not a minimum, so no booster row below carries a minimum interval.",
     "The source also states: \"There is no need to restart the series or schedule again in case a child has received some doses... If the child is brought late, give the next dose.\" This tool follows that rule — it never restarts a series.",
     "Pentavalent, IPV, PCV and Rotavirus: if at least one dose was given before 1 year of age the remaining doses may be completed irrespective of age; if the first dose was not given before 1 year these cannot be given under UIP.",
-    "NOT INCLUDED: the TT/Td doses for pregnant women in Table 2 (this tool tracks children only); Vitamin A, which WHO lists at 9, 18, 24, 30, 36 and 42 months and which is not a vaccine; and HPV, which WHO's 2025 data flags as PLANNED rather than current."
+    "NOT INCLUDED: the TT/Td doses for pregnant women in Table 2 (this tool tracks children only); and Vitamin A, which WHO lists at 9, 18, 24, 30, 36 and 42 months and which is not a vaccine.",
+    "HPV: since 28 February 2026 India gives ONE dose of Gardasil-4 free at government facilities to girls aged 14 (PIB, 'Cervical Cancer Vaccination Campaign Launched', 28 February 2026: https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/feb/doc2026228807201.pdf). After the 90-day launch drive it stays available on routine immunisation days. Before 28 February 2026 there was no national HPV dose, so this tool shows none for a girl who turned 15 before that day. It is not shown for a child recorded as a boy; for a child whose sex is not recorded it is shown with a warning. This is separate from the IAP schedule's 2 doses for girls and boys from 9-14 years."
   ],
   "doses": [
     {
@@ -431,6 +432,23 @@
       },
       "note": "The 2017 table prints this row as TT; WHO's 2025 data gives Td. See the note on the first dose.",
       "sourceNote": "Table 2: National Immunization Schedule, p.9; antigen name from WHO WIISE country-reported immunization schedule for India, 2025 (immunizationdata.who.int)"
+    },
+    {
+      "vaccine": "HPV",
+      "doseLabel": "Single (girls, age 14)",
+      "doseNumber": 1,
+      "dueAt": {
+        "amount": 14,
+        "unit": "years"
+      },
+      "endsBefore": {
+        "amount": 15,
+        "unit": "years"
+      },
+      "forSex": "female",
+      "offeredFrom": "2026-02-28",
+      "note": "One dose of Gardasil-4 for girls aged 14, free at government facilities; register on U-WIN or walk in. Not for girls who have already had any HPV vaccine (Gardasil, Gardasil-9, Cervarix or Cervavac), during pregnancy, or with a known yeast allergy or an earlier allergic reaction to a vaccine; wait if moderately or severely ill. During the first 90 days after 28 February 2026 girls who turned 15 in that period were also eligible; that window is over.",
+      "sourceNote": "PIB, 'Cervical Cancer Vaccination Campaign Launched', 28 February 2026: Introduction and 'Girls Excluded from Vaccination' (transcribed 28 December 2026)"
     }
   ]
 }

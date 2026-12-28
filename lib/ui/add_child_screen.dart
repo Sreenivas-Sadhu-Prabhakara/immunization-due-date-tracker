@@ -186,6 +186,11 @@ class _AddChildScreenState extends State<AddChildScreen> {
                 controller: _sex,
                 decoration: const InputDecoration(
                   labelText: 'Sex, as the clinic records it',
+                  helperText:
+                      'Female/F or Male/M is read for doses one sex only '
+                      'receives (UIP HPV, girls aged 14). Anything else is '
+                      'shown with a warning.',
+                  helperMaxLines: 3,
                 ),
               ),
               const SizedBox(height: 12),

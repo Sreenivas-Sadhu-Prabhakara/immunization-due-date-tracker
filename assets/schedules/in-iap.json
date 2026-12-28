@@ -1,22 +1,22 @@
 {
   "id": "in-iap",
-  "name": "India — IAP Immunization Timetable (ACVIP recommended vaccines for routine use)",
+  "name": "India — IAP-ACVIP Immunization Timetable 2023 (vaccines for routine use)",
   "programme": "Indian Academy of Pediatrics (IAP) ACVIP schedule",
   "country": "India",
-  "sourceTitle": "Table I — IAP Immunization Timetable 2020/21: IAP Recommended Vaccines for Routine Use",
+  "sourceTitle": "Table I — IAP-ACVIP Immunization Timetable 2023: Vaccines for Routine Use (Rao et al., \"IAP ACVIP: Recommended Immunization Schedule (2023) and Update on Immunization for Children Aged 0 Through 18 Years\", Indian Pediatrics, vol. 61, 15 February 2024)",
   "sourcePublisher": "Indian Academy of Pediatrics, Advisory Committee on Vaccines and Immunization Practices (ACVIP)",
-  "sourceUrl": "https://acvip.org/files/e7HEGgDSU8MZ-ACVIP-TABLE-2020-2021.pdf",
-  "version": "2020/21",
-  "transcribedOn": "2026-12-15",
+  "sourceUrl": "https://www.indianpediatrics.net/feb2024/113.pdf",
+  "version": "2023 (published 15 February 2024)",
+  "transcribedOn": "2026-12-28",
   "statesMinimumIntervals": false,
   "statesMinimumAges": false,
   "sourceNotes": [
-    "2020/21 IS THE NEWEST SCHEDULE PUBLISHED ON acvip.org at the time of transcription. It is several years old. Check acvip.org for a newer timetable before relying on these dates.",
-    "The published table gives AGES ONLY. It states no minimum age and no minimum interval for any row except HPV. This tool therefore cannot tell you whether a dose given earlier than the age below still counts — it flags such a dose for you to check against the published schedule instead of calling it valid or invalid.",
-    "The table footnote reads: \"Age in completed weeks/months/years.\"",
-    "The source PDF is a scanned image with no text layer. These rows were transcribed by reading the rendered page. Check them against the PDF before relying on them.",
-    "This is the IAP's recommendation for routine use in practice. It is not the Government of India's UIP schedule — for that, load the UIP schedule instead.",
-    "NOT INCLUDED: a second HPV dose. The table gives one HPV row, at 10-12 years, with its dosing described in the comment carried on that row. No age for a second dose is printed, so none is invented here."
+    "A search on 22 December 2026 found no IAP-ACVIP timetable for children later than this 2023 one, which replaces the 2020/21 timetable. It is a professional body's recommendation, not law, and it differs from the free government (UIP) schedule — for that, load the UIP schedule instead. Check iapindia.org or acvip.org for a newer one before relying on these dates.",
+    "The 2023 changes in this file: HPV for girls AND boys, 2 doses 6 months apart from 9-14 years (footnote i); a Td dose at 16-18 years. Tdap stays at 10 years with footnote h's 10-12 years as the range.",
+    "The published table gives AGES ONLY. It states no minimum age and no minimum interval for any row. This tool therefore cannot tell you whether a dose given earlier than the age below still counts — it flags such a dose for you to check against the published schedule instead of calling it valid or invalid. The second HPV dose is timed 6 months after the first as the timetable schedules it; that is not a stated minimum interval either.",
+    "The table footnote reads: \"Age in completed wk/mo/y.\"",
+    "The rows were checked against the text of Table I and its footnotes in the published PDF. Check them against the PDF before relying on them.",
+    "NOT GENERATED: the 3-dose HPV schedule (0-2-6 months) for those starting at 15 years or later and for immunocompromised children at any age (footnote k); the yearly influenza repeats to 5 years (footnote e); Td every 10 years after 16-18 years. Record such doses against the nearest row and check them against the published timetable."
   ],
   "doses": [
     {
@@ -28,7 +28,7 @@
         "unit": "days"
       },
       "note": "BCG: before discharge.",
-      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+      "sourceNote": "Table I, IAP-ACVIP Immunization Timetable 2023"
     },
     {
       "vaccine": "OPV",
@@ -39,7 +39,7 @@
         "unit": "days"
       },
       "note": "OPV: as soon as possible after birth.",
-      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+      "sourceNote": "Table I, IAP-ACVIP Immunization Timetable 2023"
     },
     {
       "vaccine": "Hepatitis B",
@@ -50,7 +50,7 @@
         "unit": "days"
       },
       "note": "Hep B should be administered within 24 hours of birth.",
-      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+      "sourceNote": "Table I, IAP-ACVIP Immunization Timetable 2023"
     },
     {
       "vaccine": "Hepatitis B",
@@ -60,7 +60,7 @@
         "amount": 6,
         "unit": "weeks"
       },
-      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+      "sourceNote": "Table I, IAP-ACVIP Immunization Timetable 2023"
     },
     {
       "vaccine": "Hepatitis B",
@@ -70,7 +70,7 @@
         "amount": 10,
         "unit": "weeks"
       },
-      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+      "sourceNote": "Table I, IAP-ACVIP Immunization Timetable 2023"
     },
     {
       "vaccine": "Hepatitis B",
@@ -81,7 +81,7 @@
         "unit": "weeks"
       },
       "note": "An additional 4th dose of Hep B vaccine is safe and is permitted as a component of a combination vaccine.",
-      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+      "sourceNote": "Table I, IAP-ACVIP Immunization Timetable 2023"
     },
     {
       "vaccine": "DTwP/DTaP",
@@ -92,7 +92,7 @@
         "unit": "weeks"
       },
       "note": "DTwP or DTaP may be administered in primary immunization.",
-      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+      "sourceNote": "Table I, IAP-ACVIP Immunization Timetable 2023"
     },
     {
       "vaccine": "DTwP/DTaP",
@@ -102,7 +102,7 @@
         "amount": 10,
         "unit": "weeks"
       },
-      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+      "sourceNote": "Table I, IAP-ACVIP Immunization Timetable 2023"
     },
     {
       "vaccine": "DTwP/DTaP",
@@ -112,7 +112,7 @@
         "amount": 14,
         "unit": "weeks"
       },
-      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+      "sourceNote": "Table I, IAP-ACVIP Immunization Timetable 2023"
     },
     {
       "vaccine": "DTwP/DTaP",
@@ -126,7 +126,7 @@
         "amount": 18,
         "unit": "months"
       },
-      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+      "sourceNote": "Table I, IAP-ACVIP Immunization Timetable 2023"
     },
     {
       "vaccine": "DTwP/DTaP",
@@ -140,7 +140,7 @@
         "amount": 6,
         "unit": "years"
       },
-      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+      "sourceNote": "Table I, IAP-ACVIP Immunization Timetable 2023"
     },
     {
       "vaccine": "IPV",
@@ -151,7 +151,7 @@
         "unit": "weeks"
       },
       "note": "IPV: 6-10-14 weeks is the recommended schedule. If IPV, as part of a hexavalent combination vaccine, is unaffordable, the infant should be sent to a government facility for primary immunization as per UIP schedule.",
-      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+      "sourceNote": "Table I, IAP-ACVIP Immunization Timetable 2023"
     },
     {
       "vaccine": "IPV",
@@ -161,7 +161,7 @@
         "amount": 10,
         "unit": "weeks"
       },
-      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+      "sourceNote": "Table I, IAP-ACVIP Immunization Timetable 2023"
     },
     {
       "vaccine": "IPV",
@@ -171,7 +171,7 @@
         "amount": 14,
         "unit": "weeks"
       },
-      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+      "sourceNote": "Table I, IAP-ACVIP Immunization Timetable 2023"
     },
     {
       "vaccine": "IPV",
@@ -185,7 +185,7 @@
         "amount": 18,
         "unit": "months"
       },
-      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+      "sourceNote": "Table I, IAP-ACVIP Immunization Timetable 2023"
     },
     {
       "vaccine": "IPV",
@@ -199,7 +199,7 @@
         "amount": 6,
         "unit": "years"
       },
-      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+      "sourceNote": "Table I, IAP-ACVIP Immunization Timetable 2023"
     },
     {
       "vaccine": "Hib",
@@ -209,7 +209,7 @@
         "amount": 6,
         "unit": "weeks"
       },
-      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+      "sourceNote": "Table I, IAP-ACVIP Immunization Timetable 2023"
     },
     {
       "vaccine": "Hib",
@@ -219,7 +219,7 @@
         "amount": 10,
         "unit": "weeks"
       },
-      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+      "sourceNote": "Table I, IAP-ACVIP Immunization Timetable 2023"
     },
     {
       "vaccine": "Hib",
@@ -229,7 +229,7 @@
         "amount": 14,
         "unit": "weeks"
       },
-      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+      "sourceNote": "Table I, IAP-ACVIP Immunization Timetable 2023"
     },
     {
       "vaccine": "Hib",
@@ -243,7 +243,7 @@
         "amount": 18,
         "unit": "months"
       },
-      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+      "sourceNote": "Table I, IAP-ACVIP Immunization Timetable 2023"
     },
     {
       "vaccine": "Rotavirus",
@@ -253,7 +253,7 @@
         "amount": 6,
         "unit": "weeks"
       },
-      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+      "sourceNote": "Table I, IAP-ACVIP Immunization Timetable 2023"
     },
     {
       "vaccine": "Rotavirus",
@@ -263,8 +263,8 @@
         "amount": 10,
         "unit": "weeks"
       },
-      "note": "RV1: 2-dose schedule; all other rotavirus brands: 3-dose schedule.",
-      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+      "note": "RV1 (GSK): 2-dose schedule; all other rotavirus brands: 3-dose schedule.",
+      "sourceNote": "Table I, IAP-ACVIP Immunization Timetable 2023"
     },
     {
       "vaccine": "Rotavirus",
@@ -274,8 +274,8 @@
         "amount": 14,
         "unit": "weeks"
       },
-      "note": "RV1: 2-dose schedule; all other rotavirus brands: 3-dose schedule. Not given if the brand used is RV1.",
-      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+      "note": "RV1 (GSK): 2-dose schedule; all other rotavirus brands: 3-dose schedule. Not given if the brand used is RV1 (footnote d).",
+      "sourceNote": "Table I, IAP-ACVIP Immunization Timetable 2023"
     },
     {
       "vaccine": "PCV",
@@ -285,7 +285,7 @@
         "amount": 6,
         "unit": "weeks"
       },
-      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+      "sourceNote": "Table I, IAP-ACVIP Immunization Timetable 2023"
     },
     {
       "vaccine": "PCV",
@@ -295,7 +295,7 @@
         "amount": 10,
         "unit": "weeks"
       },
-      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+      "sourceNote": "Table I, IAP-ACVIP Immunization Timetable 2023"
     },
     {
       "vaccine": "PCV",
@@ -305,7 +305,7 @@
         "amount": 14,
         "unit": "weeks"
       },
-      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+      "sourceNote": "Table I, IAP-ACVIP Immunization Timetable 2023"
     },
     {
       "vaccine": "PCV",
@@ -315,7 +315,7 @@
         "amount": 15,
         "unit": "months"
       },
-      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+      "sourceNote": "Table I, IAP-ACVIP Immunization Timetable 2023"
     },
     {
       "vaccine": "Influenza (IIV)",
@@ -325,8 +325,8 @@
         "amount": 6,
         "unit": "months"
       },
-      "note": "Uniform dose of 0.5 ml for DCGI approved brands.",
-      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+      "note": "Uniform dose of 0.5 mL from 6 months.",
+      "sourceNote": "Table I, IAP-ACVIP Immunization Timetable 2023"
     },
     {
       "vaccine": "Influenza (IIV)",
@@ -336,8 +336,8 @@
         "amount": 7,
         "unit": "months"
       },
-      "note": "To be repeated every year, in pre-monsoon period, till 5 y of age. This tool tracks the two doses the table prints; the yearly repeats are not generated.",
-      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+      "note": "To be repeated every year, in pre-monsoon period, till 5 y of age (footnote e: 2 doses 4 weeks apart). This tool tracks the two doses the table prints; the yearly repeats are not generated.",
+      "sourceNote": "Table I, IAP-ACVIP Immunization Timetable 2023"
     },
     {
       "vaccine": "Typhoid conjugate vaccine",
@@ -351,8 +351,8 @@
         "amount": 9,
         "unit": "months"
       },
-      "note": "As of available data, there is no recommendation for a booster dose.",
-      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+      "note": "There is no recommendation for a booster dose.",
+      "sourceNote": "Table I, IAP-ACVIP Immunization Timetable 2023"
     },
     {
       "vaccine": "MMR",
@@ -362,7 +362,7 @@
         "amount": 9,
         "unit": "months"
       },
-      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+      "sourceNote": "Table I, IAP-ACVIP Immunization Timetable 2023"
     },
     {
       "vaccine": "MMR",
@@ -372,7 +372,7 @@
         "amount": 15,
         "unit": "months"
       },
-      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+      "sourceNote": "Table I, IAP-ACVIP Immunization Timetable 2023"
     },
     {
       "vaccine": "MMR",
@@ -386,7 +386,7 @@
         "amount": 6,
         "unit": "years"
       },
-      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+      "sourceNote": "Table I, IAP-ACVIP Immunization Timetable 2023"
     },
     {
       "vaccine": "Hepatitis A",
@@ -397,7 +397,7 @@
         "unit": "months"
       },
       "note": "Single dose for live attenuated vaccine.",
-      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+      "sourceNote": "Table I, IAP-ACVIP Immunization Timetable 2023"
     },
     {
       "vaccine": "Hepatitis A",
@@ -412,7 +412,7 @@
         "unit": "months"
       },
       "note": "Only for inactivated Hep A vaccine.",
-      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+      "sourceNote": "Table I, IAP-ACVIP Immunization Timetable 2023"
     },
     {
       "vaccine": "Varicella",
@@ -422,7 +422,7 @@
         "amount": 15,
         "unit": "months"
       },
-      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+      "sourceNote": "Table I, IAP-ACVIP Immunization Timetable 2023"
     },
     {
       "vaccine": "Varicella",
@@ -436,7 +436,8 @@
         "amount": 19,
         "unit": "months"
       },
-      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+      "sourceNote": "Table I, IAP-ACVIP Immunization Timetable 2023; footnote g",
+      "note": "Footnote g: the 2nd dose 3-6 months after dose 1; in catch-up above 12 years, after 4 weeks."
     },
     {
       "vaccine": "Tdap",
@@ -450,23 +451,53 @@
         "amount": 12,
         "unit": "years"
       },
-      "note": "Tdap is to be administered even if it has been administered earlier (as DTP-B2).",
-      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+      "note": "Tdap is to be administered even if it has been administered earlier (as DTP-B2). Footnote h: a dose of Tdap is necessary at 10-12 y; if a dose of Tdap was given at 9 y or later, the adolescent Tdap is not necessary; if Tdap is unavailable or unaffordable, Td can be substituted.",
+      "sourceNote": "Table I, IAP-ACVIP Immunization Timetable 2023 (10 y); footnote h (10-12 y)"
     },
     {
       "vaccine": "HPV",
       "doseLabel": "1",
       "doseNumber": 1,
       "dueAt": {
-        "amount": 10,
+        "amount": 9,
         "unit": "years"
       },
       "dueAtLatest": {
-        "amount": 12,
+        "amount": 14,
         "unit": "years"
       },
-      "note": "HPV: 2 doses at 6 mo interval between 9-14 y; 3 doses: from 15 y or immunocompromised of any age (0-1-6 mo for HPV2, 0-2-6 mo for HPV4). The table prints no age for the later doses, so this tool tracks only the first.",
-      "sourceNote": "Table I, IAP Immunization Timetable 2020/21"
+      "note": "Girls and boys. From 9-14 years, 2 doses 6 months apart (footnote i). From 15 years onwards, and for immunocompromised children at any age, 3 doses at 0-2-6 months instead (footnote k) — that schedule is not generated here.",
+      "sourceNote": "Table I, IAP-ACVIP Immunization Timetable 2023 (9-14 y, 2 doses: 0-6 mo); footnotes i and k"
+    },
+    {
+      "vaccine": "HPV",
+      "doseLabel": "2",
+      "doseNumber": 2,
+      "dueAt": {
+        "amount": 114,
+        "unit": "months"
+      },
+      "afterPrevious": {
+        "amount": 6,
+        "unit": "months"
+      },
+      "note": "Second of 2 doses, due 6 months after the first was actually given (shown here at 9 years 6 months for a first dose at 9). The timetable gives 6 months as the schedule, not as a minimum interval, so a sooner dose is flagged for you to check.",
+      "sourceNote": "Table I, IAP-ACVIP Immunization Timetable 2023 (9-14 y, 2 doses: 0-6 mo); footnote i"
+    },
+    {
+      "vaccine": "Td",
+      "doseLabel": "16-18 y",
+      "doseNumber": 1,
+      "dueAt": {
+        "amount": 16,
+        "unit": "years"
+      },
+      "dueAtLatest": {
+        "amount": 18,
+        "unit": "years"
+      },
+      "note": "New in the 2023 timetable: a dose of Td vaccine is recommended at 16-18 years.",
+      "sourceNote": "Table I, IAP-ACVIP Immunization Timetable 2023 (16-18 y)"
     }
   ]
 }

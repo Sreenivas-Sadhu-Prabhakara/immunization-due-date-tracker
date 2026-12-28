@@ -57,8 +57,8 @@ each file records which one.
 
 | Schedule | Source document | Publisher | Version | Doses |
 | --- | --- | --- | --- | --- |
-| `in-uip` | *Frequently Asked Questions on Immunization (For Program Managers)* — Table 2: National Immunization Schedule, p.9 | Ministry of Health and Family Welfare, Government of India (published by JSI India) | 2017, with three rows updated from WHO country-reported data for 2025 | 27 |
-| `in-iap` | *Table I — IAP Immunization Timetable 2020/21: IAP Recommended Vaccines for Routine Use* | Indian Academy of Pediatrics, Advisory Committee on Vaccines and Immunization Practices (ACVIP) | 2020/21 | 39 |
+| `in-uip` | *Frequently Asked Questions on Immunization (For Program Managers)* — Table 2: National Immunization Schedule, p.9 | Ministry of Health and Family Welfare, Government of India (published by JSI India) | 2017, with three rows updated from WHO country-reported data for 2025; HPV row from the Government of India launch document of 28 February 2026 | 28 |
+| `in-iap` | *Table I — IAP-ACVIP Immunization Timetable 2023: Vaccines for Routine Use*, Indian Pediatrics vol. 61, 15 February 2024 (<https://www.indianpediatrics.net/feb2024/113.pdf>) | Indian Academy of Pediatrics, Advisory Committee on Vaccines and Immunization Practices (ACVIP) | 2023 | 41 |
 | `ph-nip` | *Childhood Immunization Schedule 2027* (revised December 2026), National Immunization Program rows | Pediatric Infectious Disease Society of the Philippines with the Philippine Pediatric Society and the Philippine Foundation for Vaccination — **not** the Department of Health | PIDSP 2027, cross-checked against WHO country-reported data for 2025 | 20 |
 
 UIP, IAP and DOH EPI/NIP are real programmes and are named here as such. **What this tool
@@ -69,9 +69,21 @@ these caveats before relying on any date:
   country-reported data for India for 2025, and on those three the file follows the 2025
   data and says so in the row: fractional IPV (2 doses in 2017, 3 in 2025), TT versus Td at
   10 and 16 years, and Measles versus MR. Confirm all three locally.
-- **The IAP timetable is 2020/21**, which is the newest published on acvip.org at the time
-  of transcription. Its PDF is a scanned image with no text layer, so the rows were read
-  visually from the rendered page and checked twice against it.
+- **The IAP timetable is the 2023 one** (published 15 February 2024). A search on
+  22 December 2026 found no later children's timetable, but check iapindia.org or acvip.org
+  before relying on it. It replaced 2020/21 on 28 December 2026. What changed: HPV is for
+  **girls and boys**, 2 doses 6 months apart from 9–14 years (it was one row at 10–12 years).
+  A **Td dose at 16–18 years** is new. Tdap stays at 10 years, with the timetable's footnote
+  range of 10–12. The other rows match Table I. The 3-dose HPV schedule from 15 years, and
+  for immunocompromised children, is in a note, not generated. The IAP timetable is a
+  professional body's recommendation, not law, and differs from the free government schedule.
+- **India gives one free HPV dose to girls aged 14 since 28 February 2026** (Gardasil-4, at
+  government facilities, then on routine immunisation days after the 90-day launch drive).
+  The UIP file carries it as one row: due on the 14th birthday, given only before the 15th,
+  offered from 28 February 2026. A girl who turned 15 on or before that day gets no row,
+  because there was no national dose before it. The row is not shown for a child recorded as
+  a boy. Where the sex field does not read as female or male, it is shown with a warning.
+  A dose already recorded always stays.
 - **No DOH document could be retrieved for the Philippines.** `doh.gov.ph` refused every
   automated request. The Philippine file is therefore PIDSP's published calendar plus WHO's
   country-reported data, which agree on every row, and it is labelled as such everywhere —
@@ -90,6 +102,9 @@ these caveats before relying on any date:
 | DTP / polio / Hib / PCV primary series: 4 weeks | PIDSP 2027 per-vaccine annotations | Applied to the Philippine pentavalent, bOPV, IPV and PCV rows |
 | MMR dose 1 to dose 2: 4 weeks | PIDSP 2027 | Applied to the Philippine MMR row |
 | Minimum ages: BCG and HepB at birth, DTP/polio/PCV 6 weeks, HPV 9 years | PIDSP 2027 | Earliest valid date; a dose before it is invalid |
+| UIP HPV: one dose, girls aged 14, offered from 28 Feb 2026; not for girls already given any HPV vaccine | PIB, *Cervical Cancer Vaccination Campaign Launched*, 28 Feb 2026 — <https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/feb/doc2026228807201.pdf> | `forSex`, `offeredFrom` and `endsBefore` on the row; due from the 14th birthday (or 28 Feb 2026 if later) until the day before the 15th |
+| IAP HPV: 2 doses 6 months apart, 9–14 years, girls and boys; 3 doses 0-2-6 months from 15 years or immunocompromised | IAP-ACVIP 2023, Table I and footnotes i, k — <https://www.indianpediatrics.net/feb2024/113.pdf> | Dose 2 is due 6 months after dose 1 was actually given (`afterPrevious`), which is **not** a minimum interval: a sooner dose is flagged for checking. The 3-dose schedule is not generated |
+| IAP Td at 16–18 years; Tdap at 10 years (footnote h: 10–12 years) | IAP-ACVIP 2023, Table I and footnote h | Td is a new row; Tdap keeps the 10–12 year range |
 | Booster intervals ("6 months to more than one year after the primary doses") | UIP: FAQ Q54 | **Not** used as a minimum — it is a recommended range, so no booster row carries one |
 | Grace period before "overdue" | **Nobody.** No published schedule states one | This app's own setting, default 14 days, editable in Settings and labelled as the app's, not the programme's. Where a schedule gives a range ("16–24 months") the range is used and the setting is ignored |
 
@@ -221,7 +236,7 @@ one `ChangeNotifier` behind an `InheritedNotifier`; dates are the tested functio
 
 - **It is not a source of truth for any immunization schedule.** It reads a transcription
   of a published table and shows you which one. Verify it. See the caveats above: the
-  Indian government document is from 2017, the IAP timetable from 2020/21, and the
+  Indian government document is from 2017 (plus the 2026 HPV row), the IAP timetable is 2023, and the
   Philippine file is not a DOH document at all.
 - **It is not medical advice** and does not decide whether a child should be vaccinated. It
   computes dates. Contraindications, catch-up judgement calls, a child who is unwell, a

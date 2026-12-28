@@ -27,6 +27,10 @@ final class ScheduleDose {
     this.minimumAge,
     this.minimumInterval,
     this.upperAgeLimit,
+    this.endsBefore,
+    this.afterPrevious,
+    this.forSex = '',
+    this.offeredFrom,
     this.note = '',
     this.sourceNote = '',
   });
@@ -69,6 +73,26 @@ final class ScheduleDose {
   /// it the dose is still missed, but the programme may no longer give it.
   final AgeOffset? upperAgeLimit;
 
+  /// The age from which the programme no longer gives this dose: it is given
+  /// only *before* it. "Girls aged 14" is due at 14 years and ends before 15.
+  /// Unlike [upperAgeLimit], the day itself is already outside the window.
+  final AgeOffset? endsBefore;
+
+  /// The scheduled gap after the previous dose of the same vaccine, where the
+  /// source times this dose from that one ("2 doses, 6 months apart"). It
+  /// moves the due date, and is **not** a minimum interval: a dose given
+  /// sooner is flagged for checking, not called invalid.
+  final AgeOffset? afterPrevious;
+
+  /// `female` or `male` when the source offers the dose to one sex only;
+  /// empty for everyone.
+  final String forSex;
+
+  /// The day the programme began offering this dose. A child whose window
+  /// closed before it never had the dose in this schedule; one whose window
+  /// is open on it may receive it from that day.
+  final CalendarDate? offeredFrom;
+
   /// Any condition the source attaches, e.g. "in endemic districts only".
   final String note;
 
@@ -79,9 +103,11 @@ final class ScheduleDose {
   String get key => '$vaccine#$doseLabel';
 
   /// `6 weeks` or `16-24 months`.
-  String get dueLabel => dueAtLatest == null
-      ? dueAt.label
-      : '${dueAt.amount}-${dueAtLatest!.label}';
+  String get dueLabel => dueAtLatest != null
+      ? '${dueAt.amount}-${dueAtLatest!.label}'
+      : endsBefore != null
+      ? '${dueAt.label}, before ${endsBefore!.label}'
+      : dueAt.label;
 
   static ScheduleDose? fromJson(Object? raw) {
     if (raw is! Map) return null;
@@ -111,6 +137,22 @@ final class ScheduleDose {
         AgeOffset.fromJson(raw['dueAtLatest']) == null) {
       return null;
     }
+    for (final field in const <String>['endsBefore', 'afterPrevious']) {
+      if (raw[field] != null && AgeOffset.fromJson(raw[field]) == null) {
+        return null;
+      }
+    }
+    final forSex = raw['forSex'] ?? '';
+    if (forSex is! String ||
+        !const <String>['', 'female', 'male'].contains(forSex)) {
+      return null;
+    }
+    final offeredFrom = raw['offeredFrom'];
+    if (offeredFrom != null &&
+        (offeredFrom is! String ||
+            CalendarDate.tryParse(offeredFrom) == null)) {
+      return null;
+    }
     return ScheduleDose(
       vaccine: vaccine.trim(),
       doseLabel: doseLabel.trim(),
@@ -120,6 +162,12 @@ final class ScheduleDose {
       minimumAge: AgeOffset.fromJson(raw['minimumAge']),
       minimumInterval: AgeOffset.fromJson(raw['minimumInterval']),
       upperAgeLimit: AgeOffset.fromJson(raw['upperAgeLimit']),
+      endsBefore: AgeOffset.fromJson(raw['endsBefore']),
+      afterPrevious: AgeOffset.fromJson(raw['afterPrevious']),
+      forSex: forSex,
+      offeredFrom: offeredFrom is String
+          ? CalendarDate.tryParse(offeredFrom)
+          : null,
       note: raw['note'] is String ? (raw['note'] as String).trim() : '',
       sourceNote: raw['sourceNote'] is String
           ? (raw['sourceNote'] as String).trim()

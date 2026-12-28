@@ -119,6 +119,28 @@ class _DoseSheet extends StatelessWidget {
                 label: 'Upper age limit stated',
                 value: dose.dose.upperAgeLimit!.label,
               ),
+            if (dose.dose.afterPrevious != null)
+              _Row(
+                label: 'Scheduled after the previous dose',
+                value: dose.dose.afterPrevious!.label,
+              ),
+            if (dose.dose.endsBefore != null)
+              _Row(
+                label: 'Given only before the age of',
+                value: dose.dose.endsBefore!.label,
+              ),
+            if (dose.dose.forSex.isNotEmpty)
+              _Row(
+                label: 'Offered to',
+                value: dose.dose.forSex == 'female'
+                    ? 'Girls only'
+                    : 'Boys only',
+              ),
+            if (dose.dose.offeredFrom != null)
+              _Row(
+                label: 'Programme offers it from',
+                value: dose.dose.offeredFrom!.readable,
+              ),
           ],
         ),
         const SizedBox(height: 18),

@@ -113,7 +113,11 @@ class _ScheduleCard extends StatelessWidget {
                       '${dose.dueAtLatest == null ? '' : ' to ${dose.dueAtLatest!.label}'}'
                       '${dose.minimumAge == null ? '' : ' · minimum age ${dose.minimumAge!.label}'}'
                       '${dose.minimumInterval == null ? '' : ' · minimum interval ${dose.minimumInterval!.label}'}'
-                      '${dose.upperAgeLimit == null ? '' : ' · up to ${dose.upperAgeLimit!.label}'}',
+                      '${dose.upperAgeLimit == null ? '' : ' · up to ${dose.upperAgeLimit!.label}'}'
+                      '${dose.afterPrevious == null ? '' : ' · ${dose.afterPrevious!.label} after the previous dose'}'
+                      '${dose.endsBefore == null ? '' : ' · only before ${dose.endsBefore!.label}'}'
+                      '${dose.forSex.isEmpty ? '' : ' · ${dose.forSex == 'female' ? 'girls' : 'boys'} only'}'
+                      '${dose.offeredFrom == null ? '' : ' · offered from ${dose.offeredFrom!.readable}'}',
                       style: TextStyle(
                         fontSize: 12.5,
                         height: 1.35,

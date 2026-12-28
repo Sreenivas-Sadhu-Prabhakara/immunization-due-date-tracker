@@ -224,13 +224,38 @@ ImmunizationPlan buildPlan({
   final dob = child.dateOfBirth;
   final plans = <DosePlan>[];
 
+  final sex = sexOf(child.sex);
   for (final dose in schedule.doses) {
     final previous = schedule.previousInSeries(dose);
     final previousGiven = previous == null ? null : effective[previous.key];
     final given = effective[dose.key];
 
-    final dueOn = dose.dueAt.from(dob);
-    final latestOn = dose.dueAtLatest?.from(dob);
+    final endsOn = dose.endsBefore?.from(dob);
+    // A dose already recorded always stays in the plan. One not recorded is
+    // left out only when the child plainly cannot have it under this
+    // schedule: recorded as the other sex, or its window closed before the
+    // programme began offering it.
+    if (given == null) {
+      if (dose.forSex.isNotEmpty && sex.isNotEmpty && sex != dose.forSex) {
+        continue;
+      }
+      if (endsOn != null &&
+          dose.offeredFrom != null &&
+          endsOn.isOnOrBefore(dose.offeredFrom!)) {
+        continue;
+      }
+    }
+
+    var dueOn = dose.dueAt.from(dob);
+    // A dose timed from the previous one is due that long after the day the
+    // previous one was actually given, and never before its published age.
+    if (dose.afterPrevious != null && previousGiven != null) {
+      dueOn = CalendarDate.max(
+        dueOn,
+        dose.afterPrevious!.from(previousGiven.givenOn),
+      );
+    }
+    final latestOn = dose.dueAtLatest?.from(dob) ?? endsOn?.addDays(-1);
     final minimumAgeOn = dose.minimumAge?.from(dob);
     final earliestByInterval =
         (previousGiven != null && dose.minimumInterval != null)
@@ -253,6 +278,10 @@ ImmunizationPlan buildPlan({
     // would plan for, though it is not a minimum the schedule states.
     if (minimumAgeOn == null && earliestByInterval == null) {
       giveableFrom = CalendarDate.max(giveableFrom, dueOn);
+    }
+    // Not before the programme offered it at all.
+    if (dose.offeredFrom != null) {
+      giveableFrom = CalendarDate.max(giveableFrom, dose.offeredFrom!);
     }
 
     final blocked = previous != null && previousGiven == null && given == null;
@@ -281,6 +310,8 @@ ImmunizationPlan buildPlan({
         pastUpperAgeLimit:
             dose.upperAgeLimit != null &&
             today.isAfter(dose.upperAgeLimit!.from(dob)),
+        pastEndsBefore: endsOn != null && today.isOnOrAfter(endsOn),
+        sexUnknown: dose.forSex.isNotEmpty && sex.isEmpty,
       ),
     );
   }
@@ -311,6 +342,8 @@ DosePlan _assess({
   required CalendarDate today,
   required ImmunizationSchedule schedule,
   required bool pastUpperAgeLimit,
+  bool pastEndsBefore = false,
+  bool sexUnknown = false,
 }) {
   DosePlan make(DoseState state, {String warning = '', int daysEarly = 0}) =>
       DosePlan(
@@ -388,6 +421,14 @@ DosePlan _assess({
       'Past the upper age limit of ${dose.upperAgeLimit!.label} that '
           '${schedule.programme} states for this vaccine. Check whether it can '
           'still be given.',
+    if (pastEndsBefore)
+      '${schedule.programme} gives this dose only before '
+          '${dose.endsBefore!.label} of age, so it may no longer be offered.',
+    // Never left out on a guess: when the record does not say, say so.
+    if (sexUnknown)
+      '${schedule.programme} offers this dose to ${dose.forSex == 'female' ? 'girls' : 'boys'} '
+          'only, and this child\'s sex is not recorded in a way this app can '
+          'read. Check before giving.',
   ];
   final warning = notes.join(' ');
 
@@ -397,6 +438,19 @@ DosePlan _assess({
 
   final late = today.isOnOrAfter(overdueFrom);
   return make(late ? DoseState.overdue : DoseState.due, warning: warning);
+}
+
+/// Reads the clinic's free-text sex field as `female`, `male`, or empty when
+/// it cannot tell. Case, spaces and punctuation are ignored.
+String sexOf(String recorded) {
+  final word = recorded.toLowerCase().replaceAll(RegExp('[^a-z]'), '');
+  if (const <String>{'f', 'female', 'girl', 'babae'}.contains(word)) {
+    return 'female';
+  }
+  if (const <String>{'m', 'male', 'boy', 'lalaki'}.contains(word)) {
+    return 'male';
+  }
+  return '';
 }
 
 /// Overdue first, then due, then what is coming, then what is recorded; and

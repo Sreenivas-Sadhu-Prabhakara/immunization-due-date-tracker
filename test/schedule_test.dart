@@ -470,9 +470,12 @@ void main() {
         byId['in-uip']!.sourceNotes.any((n) => n.contains('2017')),
         isTrue,
       );
-      // The IAP file is from a scanned PDF and must say so.
+      // The IAP file is the 2023 timetable and must say it is a
+      // recommendation, not the government schedule.
       expect(
-        byId['in-iap']!.sourceNotes.any((n) => n.contains('scanned image')),
+        byId['in-iap']!.sourceNotes.any(
+          (n) => n.contains('2023') && n.contains('not law'),
+        ),
         isTrue,
       );
     });
