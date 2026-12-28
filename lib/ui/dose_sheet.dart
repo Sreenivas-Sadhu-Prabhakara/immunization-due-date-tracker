@@ -86,7 +86,7 @@ class _DoseSheet extends StatelessWidget {
                   : dose.giveableFrom.readable,
             ),
             _Row(
-              label: 'Due (schedule age ${dose.dose.dueAt.label})',
+              label: 'Due (schedule: ${dose.dose.scheduleAgeLabel})',
               value: dose.dueOn.readable,
             ),
             if (dose.latestOn != null)
@@ -548,8 +548,8 @@ class _RecordFormState extends State<_RecordForm> {
     if (date.isBefore(dose.dueOn)) {
       if (minimumAgeOn == null && earliestByInterval == null) {
         return (
-          'Before the scheduled age of ${dose.dose.dueAt.label} '
-              '(${dose.dueOn.readable}). This schedule states no minimum, so the '
+          'Before the scheduled ${dose.dose.scheduleAgeLabel}, '
+              '${dose.dueOn.readable}. This schedule states no minimum, so the '
               'dose will be flagged for you to check.',
           true,
         );
@@ -561,7 +561,8 @@ class _RecordFormState extends State<_RecordForm> {
       );
     }
     return (
-      'On or after the scheduled age of ${dose.dose.dueAt.label}.',
+      'On or after the scheduled ${dose.dose.scheduleAgeLabel}, '
+          '${dose.dueOn.readable}.',
       false,
     );
   }

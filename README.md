@@ -75,7 +75,8 @@ these caveats before relying on any date:
   **girls and boys**, 2 doses 6 months apart from 9–14 years (it was one row at 10–12 years).
   A **Td dose at 16–18 years** is new. Tdap stays at 10 years, with the timetable's footnote
   range of 10–12. The other rows match Table I. The 3-dose HPV schedule from 15 years, and
-  for immunocompromised children, is in a note, not generated. The IAP timetable is a
+  for immunocompromised children, is in a note, not generated; every HPV dose of a series
+  begun at 15 or older carries a warning saying so, so it never reads as complete. The IAP timetable is a
   professional body's recommendation, not law, and differs from the free government schedule.
 - **India gives one free HPV dose to girls aged 14 since 28 February 2026** (Gardasil-4, at
   government facilities, then on routine immunisation days after the 90-day launch drive).
@@ -103,7 +104,7 @@ these caveats before relying on any date:
 | MMR dose 1 to dose 2: 4 weeks | PIDSP 2027 | Applied to the Philippine MMR row |
 | Minimum ages: BCG and HepB at birth, DTP/polio/PCV 6 weeks, HPV 9 years | PIDSP 2027 | Earliest valid date; a dose before it is invalid |
 | UIP HPV: one dose, girls aged 14, offered from 28 Feb 2026; not for girls already given any HPV vaccine | PIB, *Cervical Cancer Vaccination Campaign Launched*, 28 Feb 2026 — <https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/feb/doc2026228807201.pdf> | `forSex`, `offeredFrom` and `endsBefore` on the row; due from the 14th birthday (or 28 Feb 2026 if later) until the day before the 15th |
-| IAP HPV: 2 doses 6 months apart, 9–14 years, girls and boys; 3 doses 0-2-6 months from 15 years or immunocompromised | IAP-ACVIP 2023, Table I and footnotes i, k — <https://www.indianpediatrics.net/feb2024/113.pdf> | Dose 2 is due 6 months after dose 1 was actually given (`afterPrevious`), which is **not** a minimum interval: a sooner dose is flagged for checking. The 3-dose schedule is not generated |
+| IAP HPV: 2 doses 6 months apart, 9–14 years, girls and boys; 3 doses 0-2-6 months from 15 years or immunocompromised | IAP-ACVIP 2023, Table I and footnotes i, k — <https://www.indianpediatrics.net/feb2024/113.pdf> | Dose 2 is due 6 months after dose 1 was actually given (`afterPrevious`), which is **not** a minimum interval: a sooner dose is flagged for checking. The 3-dose schedule is not generated: a series begun at 15 or older (`otherScheduleFrom`) carries a warning on every HPV dose |
 | IAP Td at 16–18 years; Tdap at 10 years (footnote h: 10–12 years) | IAP-ACVIP 2023, Table I and footnote h | Td is a new row; Tdap keeps the 10–12 year range |
 | Booster intervals ("6 months to more than one year after the primary doses") | UIP: FAQ Q54 | **Not** used as a minimum — it is a recommended range, so no booster row carries one |
 | Grace period before "overdue" | **Nobody.** No published schedule states one | This app's own setting, default 14 days, editable in Settings and labelled as the app's, not the programme's. Where a schedule gives a range ("16–24 months") the range is used and the setting is ignored |

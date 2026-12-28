@@ -142,7 +142,76 @@ void main() {
         ],
       )!;
       expect(early.state, DoseState.givenEarlyUnverifiable);
+      // The warning names the gap it was early against, not the row's
+      // placeholder age of 9 years 6 months, which this boy was long past.
+      expect(early.warning, contains('6 months after HPV 1'));
+      expect(early.warning, isNot(contains('114 months')));
     });
+
+    // Footnote k: from 15 years the timetable gives HPV as 3 doses at 0-2-6
+    // months, which this plan does not generate. A series begun at 15 or
+    // later must never read as two doses and done.
+    test('an HPV series begun at 15 or later is flagged on every dose', () {
+      final girl = child(
+        CalendarDate(2011, 6, 29),
+        sex: 'F',
+        schedule: 'in-iap',
+      );
+      final notStarted = hpv(
+        iap,
+        girl,
+        CalendarDate(2026, 12, 29),
+        label: '1',
+      )!;
+      expect(notStarted.warning, contains('different schedule'));
+
+      final both = <(String, String, CalendarDate)>[
+        ('HPV', '1', CalendarDate(2026, 6, 29)), // her 15th birthday
+        ('HPV', '2', CalendarDate(2026, 12, 29)),
+      ];
+      for (final label in <String>['1', '2']) {
+        final d = hpv(
+          iap,
+          girl,
+          CalendarDate(2027, 1, 5),
+          label: label,
+          given: both,
+        )!;
+        expect(d.state, DoseState.given, reason: label);
+        expect(d.warning, contains('different schedule'), reason: label);
+      }
+
+      // Begun the day before the 15th birthday: the 2-dose schedule, no flag.
+      final younger = hpv(
+        iap,
+        girl,
+        CalendarDate(2027, 1, 5),
+        label: '2',
+        given: <(String, String, CalendarDate)>[
+          ('HPV', '1', CalendarDate(2026, 6, 28)),
+          ('HPV', '2', CalendarDate(2026, 12, 28)),
+        ],
+      )!;
+      expect(younger.warning, isEmpty);
+
+      // The notes the warning points to say what that schedule is.
+      for (final d in iap.doses.where((d) => d.vaccine == 'HPV')) {
+        expect(d.note, contains('0-2-6 months'), reason: d.key);
+        expect(d.otherScheduleFrom, const AgeOffset(15, AgeUnit.years));
+      }
+    });
+
+    test(
+      'HPV dose 2 is shown as 6 months after dose 1, not its placeholder age',
+      () {
+        final second = iap.doses.singleWhere((d) => d.key == 'HPV#2');
+        expect(second.scheduleAgeLabel, '6 months after the previous dose');
+        expect(
+          iap.doses.singleWhere((d) => d.key == 'HPV#1').scheduleAgeLabel,
+          '9 years',
+        );
+      },
+    );
 
     test('Td at 16-18 years is in the plan', () {
       final td = iap.doses.where((d) => d.vaccine == 'Td').single;

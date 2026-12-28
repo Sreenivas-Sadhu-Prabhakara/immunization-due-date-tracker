@@ -286,6 +286,19 @@ ImmunizationPlan buildPlan({
 
     final blocked = previous != null && previousGiven == null && given == null;
 
+    // A series begun at or after [ScheduleDose.otherScheduleFrom], or not yet
+    // begun when the child is already that age, is on a schedule this file
+    // does not generate.
+    final otherFrom = dose.otherScheduleFrom?.from(dob);
+    final startedOn = previous == null
+        ? given?.givenOn
+        : previousGiven?.givenOn;
+    final onOtherSchedule =
+        otherFrom != null &&
+        (startedOn != null
+            ? startedOn.isOnOrAfter(otherFrom)
+            : previous == null && today.isOnOrAfter(otherFrom));
+
     final overdueFrom = CalendarDate.max(
       latestOn == null ? dueOn.addDays(graceDays) : latestOn.addDays(1),
       // A dose can never be late before the day it could first be given.
@@ -312,6 +325,7 @@ ImmunizationPlan buildPlan({
             today.isAfter(dose.upperAgeLimit!.from(dob)),
         pastEndsBefore: endsOn != null && today.isOnOrAfter(endsOn),
         sexUnknown: dose.forSex.isNotEmpty && sex.isEmpty,
+        onOtherSchedule: onOtherSchedule,
       ),
     );
   }
@@ -344,7 +358,15 @@ DosePlan _assess({
   required bool pastUpperAgeLimit,
   bool pastEndsBefore = false,
   bool sexUnknown = false,
+  bool onOtherSchedule = false,
 }) {
+  // Said on every state, given or not: this is about the whole series.
+  final otherNote = onOtherSchedule
+      ? 'This series began, or is starting, at ${dose.otherScheduleFrom!.label} '
+            'of age or older, when ${schedule.programme} gives this vaccine on a '
+            'different schedule that this plan does not show: read the note on '
+            'this dose, and do not count the series complete from this plan.'
+      : '';
   DosePlan make(DoseState state, {String warning = '', int daysEarly = 0}) =>
       DosePlan(
         dose: dose,
@@ -356,7 +378,7 @@ DosePlan _assess({
         overdueFrom: overdueFrom,
         state: state,
         given: given,
-        warning: warning,
+        warning: [warning, otherNote].where((w) => w.isNotEmpty).join(' '),
         blockedByPreviousDose: blocked,
         daysEarly: daysEarly,
       );
@@ -395,11 +417,21 @@ DosePlan _assess({
     if (given.givenOn.isBefore(dueOn)) {
       final early = given.givenOn.daysUntil(dueOn);
       if (minimumAgeOn == null && earliestByInterval == null) {
+        // Name what it was early against: the gap after the previous dose
+        // when that is what set the date, otherwise the published age.
+        final byGap =
+            dose.afterPrevious != null &&
+            previousGiven != null &&
+            dueOn == dose.afterPrevious!.from(previousGiven.givenOn);
+        final against = byGap
+            ? '${dueOn.readable}, ${dose.afterPrevious!.label} after '
+                  '${previous!.vaccine} ${previous.doseLabel}, when'
+            : 'the age of ${dose.dueAt.label} at which';
         return make(
           DoseState.givenEarlyUnverifiable,
           warning:
-              'Given $early ${early == 1 ? 'day' : 'days'} before the age of '
-              '${dose.dueAt.label} at which ${schedule.programme} schedules '
+              'Given $early ${early == 1 ? 'day' : 'days'} before $against '
+              '${schedule.programme} schedules '
               'this dose. This schedule file states no minimum age or minimum '
               'interval for it, so this app cannot say whether the dose counts. '
               'Check the published ${schedule.programme} schedule.',

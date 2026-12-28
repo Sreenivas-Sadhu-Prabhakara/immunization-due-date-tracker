@@ -29,6 +29,7 @@ final class ScheduleDose {
     this.upperAgeLimit,
     this.endsBefore,
     this.afterPrevious,
+    this.otherScheduleFrom,
     this.forSex = '',
     this.offeredFrom,
     this.note = '',
@@ -84,6 +85,12 @@ final class ScheduleDose {
   /// sooner is flagged for checking, not called invalid.
   final AgeOffset? afterPrevious;
 
+  /// The age from which the source gives this vaccine on a different
+  /// schedule that this file does not generate (named in [note]): IAP's
+  /// 3-dose HPV schedule from 15 years. A series begun at or after it is
+  /// flagged on every dose, so it never reads as complete.
+  final AgeOffset? otherScheduleFrom;
+
   /// `female` or `male` when the source offers the dose to one sex only;
   /// empty for everyone.
   final String forSex;
@@ -101,6 +108,12 @@ final class ScheduleDose {
 
   /// Identifies this dose inside a register.
   String get key => '$vaccine#$doseLabel';
+
+  /// The scheduled age as the plan states it: the gap after the previous
+  /// dose where this dose is timed from that one, never its placeholder age.
+  String get scheduleAgeLabel => afterPrevious != null
+      ? '${afterPrevious!.label} after the previous dose'
+      : dueAt.label;
 
   /// `6 weeks` or `16-24 months`.
   String get dueLabel => dueAtLatest != null
@@ -137,7 +150,11 @@ final class ScheduleDose {
         AgeOffset.fromJson(raw['dueAtLatest']) == null) {
       return null;
     }
-    for (final field in const <String>['endsBefore', 'afterPrevious']) {
+    for (final field in const <String>[
+      'endsBefore',
+      'afterPrevious',
+      'otherScheduleFrom',
+    ]) {
       if (raw[field] != null && AgeOffset.fromJson(raw[field]) == null) {
         return null;
       }
@@ -164,6 +181,7 @@ final class ScheduleDose {
       upperAgeLimit: AgeOffset.fromJson(raw['upperAgeLimit']),
       endsBefore: AgeOffset.fromJson(raw['endsBefore']),
       afterPrevious: AgeOffset.fromJson(raw['afterPrevious']),
+      otherScheduleFrom: AgeOffset.fromJson(raw['otherScheduleFrom']),
       forSex: forSex,
       offeredFrom: offeredFrom is String
           ? CalendarDate.tryParse(offeredFrom)

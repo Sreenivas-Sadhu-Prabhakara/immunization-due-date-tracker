@@ -466,6 +466,10 @@
         "amount": 14,
         "unit": "years"
       },
+      "otherScheduleFrom": {
+        "amount": 15,
+        "unit": "years"
+      },
       "note": "Girls and boys. From 9-14 years, 2 doses 6 months apart (footnote i). From 15 years onwards, and for immunocompromised children at any age, 3 doses at 0-2-6 months instead (footnote k) — that schedule is not generated here.",
       "sourceNote": "Table I, IAP-ACVIP Immunization Timetable 2023 (9-14 y, 2 doses: 0-6 mo); footnotes i and k"
     },
@@ -481,8 +485,12 @@
         "amount": 6,
         "unit": "months"
       },
-      "note": "Second of 2 doses, due 6 months after the first was actually given (shown here at 9 years 6 months for a first dose at 9). The timetable gives 6 months as the schedule, not as a minimum interval, so a sooner dose is flagged for you to check.",
-      "sourceNote": "Table I, IAP-ACVIP Immunization Timetable 2023 (9-14 y, 2 doses: 0-6 mo); footnote i"
+      "otherScheduleFrom": {
+        "amount": 15,
+        "unit": "years"
+      },
+      "note": "Second of 2 doses, due 6 months after the first was actually given (shown here at 9 years 6 months for a first dose at 9). The timetable gives 6 months as the schedule, not as a minimum interval, so a sooner dose is flagged for you to check. From 15 years onwards, and for immunocompromised children at any age, the timetable gives 3 doses at 0-2-6 months instead (footnote k), which this plan does not generate.",
+      "sourceNote": "Table I, IAP-ACVIP Immunization Timetable 2023 (9-14 y, 2 doses: 0-6 mo); footnotes i and k"
     },
     {
       "vaccine": "Td",

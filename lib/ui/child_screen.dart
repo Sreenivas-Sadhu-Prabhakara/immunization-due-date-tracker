@@ -285,7 +285,7 @@ class _DoseTile extends StatelessWidget {
               ),
               const SizedBox(height: 3),
               Text(
-                'Schedule: ${dose.dose.dueAt.label}'
+                'Schedule: ${dose.dose.scheduleAgeLabel}'
                 '${dose.dose.dueAtLatest == null ? '' : ' to ${dose.dose.dueAtLatest!.label}'}'
                 ' · due ${dose.dueOn.readable}',
                 style: TextStyle(
